@@ -16,7 +16,7 @@
 <title>Ana Paula &amp; Duncan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@300;400;500;600;700;800&display=swap">
 <style>
 /* Palette: soft white paper, pale sage line drawings, deep forest green behind the envelope */
 :root{
@@ -104,9 +104,12 @@ body.opened .topbar{opacity:1;pointer-events:auto}
 .brand{font:400 20px/1 var(--display);letter-spacing:.12em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand i{font-style:italic;color:var(--sage-deep);letter-spacing:0;margin:0 .15em}
 .bar-right{display:flex;align-items:center;gap:18px}
-.lang{display:flex;align-items:center;gap:8px;font:500 11px/1 var(--body);letter-spacing:.2em;color:var(--muted)}
-.lang button{font:inherit;letter-spacing:inherit;background:none;border:0;padding:5px 0;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent}
+.lang-wrap{display:flex;align-items:center;gap:12px}
+.lang-label{font:700 11px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.lang{display:flex;align-items:center;gap:10px;font:800 16px/1 var(--body);letter-spacing:.12em;color:var(--muted)}
+.lang button{font:inherit;letter-spacing:inherit;background:none;border:0;padding:8px 2px;min-width:36px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
 .lang button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--sage-deep)}
+.lang button:hover{color:var(--ink)}
 .pill{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:10px 14px;border-radius:999px;background:transparent;transition:background-color .2s,color .2s}
 .pill:hover{background:var(--ink);color:var(--paper)}
 
@@ -288,7 +291,11 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
   .week-note{font-size:13px;line-height:1.5}
   .dots{display:none}
   .pill{padding:9px 12px}
-  .bar-right{gap:14px}
+  .bar-right{gap:12px}
+  .lang-wrap{flex-direction:column;align-items:center;gap:0}
+  .lang-label{font-size:9.5px;letter-spacing:.12em}
+  .lang{font-size:15px;gap:6px}
+  .lang button{padding:5px 2px}
 }
 @media (max-height:700px) and (max-width:760px){
   .scene .inner{gap:12px}
@@ -347,8 +354,11 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 <header class="topbar" id="topbar">
   <a class="brand" href="#top" id="brand">A<i>&amp;</i>D</a>
   <div class="bar-right">
-    <div class="lang" role="group" aria-label="Language / Idioma">
+    <div class="lang-wrap">
+    <span class="lang-label" id="langLabel" data-t="chooseLang">Choose language</span>
+    <div class="lang" role="group" aria-labelledby="langLabel">
       <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+    </div>
     </div>
     <a class="pill" href="#rsvp" data-t="navRsvp">RSVP</a>
   </div>
@@ -518,7 +528,7 @@ const $ = id => document.getElementById(id);
 /* ---------- Words, in English and Spanish ---------- */
 const T = {
   en: {
-    locale:"en-US", tagline:"You are invited", invited:"You are invited to the wedding of", openHint:"Tap to open", openLabel:"Open the invitation", scroll:"Scroll", navRsvp:"RSVP",
+    locale:"en-US", tagline:"You are invited", invited:"You are invited to the wedding of", openHint:"Tap to open", openLabel:"Open the invitation", chooseLang:"Choose language", scroll:"Scroll", navRsvp:"RSVP",
     lede:"We are getting married, and we want you there!", usKicker:"With love", dayKicker:"The wedding day", s1:"Outbound Transfer", s1t:"From downtown Cuenca to the Hostería", s2:"Ceremony", s2t:"At Hostería Dos Chorreras", s3:"Reception", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Return Transfer 1", s4t:"From the Hostería to downtown Cuenca", s5:"Return Transfer 2", s5t:"From the Hostería to downtown Cuenca",
     intro:"The formal invitation will follow soon; for now, just let us know if you think you can make it.",
     calBtn:"Add to calendar", calApple:"Apple / iPhone", calTitle:"Ana Paula & Duncan’s wedding",
@@ -547,7 +557,7 @@ const T = {
     failed:"We couldn't save your reply. Please try again, or message us directly."
   },
   es: {
-    locale:"es-EC", tagline:"Te invitamos", invited:"Te invitamos a la boda de", openHint:"Toca para abrir", openLabel:"Abrir la invitación", scroll:"Desliza", navRsvp:"Confirmar",
+    locale:"es-EC", tagline:"Te invitamos", invited:"Te invitamos a la boda de", openHint:"Toca para abrir", openLabel:"Abrir la invitación", chooseLang:"Elige el idioma", scroll:"Desliza", navRsvp:"Confirmar",
     lede:"¡Nos casamos y queremos que estés ahí!", usKicker:"Con cariño", dayKicker:"El día de la boda", s1:"Transfer de Ida", s1t:"Desde el Centro de Cuenca hasta la Hostería", s2:"Ceremonia", s2t:"En la Hostería Dos Chorreras", s3:"Recepción", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Transfer de Regreso 1", s4t:"Desde la Hostería hasta el Centro de Cuenca", s5:"Transfer de Regreso 2", s5t:"Desde la Hostería hasta el Centro de Cuenca",
     intro:"Pronto te enviaremos la invitación formal; por ahora, solo cuéntanos si crees que podrás acompañarnos.",
     calBtn:"Agregar al calendario", calApple:"Apple / iPhone", calTitle:"Boda de Ana Paula y Duncan",
@@ -590,7 +600,7 @@ function applyLang(l){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-ta]").forEach(el => el.alt = t(el.dataset.ta));
-  $("seal").setAttribute("aria-label", t("openLabel"));
+  $("seal")?.setAttribute("aria-label", t("openLabel"));
   document.querySelectorAll("[data-day]").forEach(el => {
     const d = new Date(el.dataset.day + "T12:00:00-05:00"), o = {timeZone:"America/Guayaquil"};
     const f = x => d.toLocaleDateString(t("locale"),{...o,...x}).replace(".","");
