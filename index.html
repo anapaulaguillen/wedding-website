@@ -114,7 +114,7 @@ body.opened .topbar{opacity:1;pointer-events:auto}
 .pill:hover{background:var(--ink);color:var(--paper)}
 
 /* ---------- Scroll story: one sticky stage, scenes cross-fade as you scroll ---------- */
-#track{position:relative;height:620svh}
+#track{position:relative;height:500svh}
 #stage{position:sticky;top:0;height:100svh;overflow:hidden}
 #seeds{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .corner{position:absolute;width:clamp(150px,30vmin,300px);height:auto;pointer-events:none;opacity:0;transition:opacity 1.6s ease .3s}
@@ -258,6 +258,37 @@ footer svg{width:70px;height:auto}
 footer .sig{font:400 26px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);letter-spacing:0}
 
+/* ---------- Plan your trip ---------- */
+.trip-wrap{display:grid;gap:clamp(40px,6vw,64px);justify-items:center}
+.trip-head{display:grid;gap:22px;justify-items:center;text-align:center}
+.trip-intro{display:grid;gap:16px;max-width:62ch;color:var(--muted);font-size:16.5px}
+.trip-intro b{color:var(--sage-deep);font-weight:600}
+.trip-split{font:italic 400 clamp(22px,2.6vw,28px)/1.3 var(--display);color:var(--ink)}
+.parts{text-align:left;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);width:100%;align-items:start}
+.part{display:grid;gap:18px}
+.part-head{display:grid;gap:6px;justify-items:start;padding-bottom:16px;border-bottom:1px solid var(--sage)}
+.part-head .caps{color:var(--sage-deep)}
+.part-head h3{font:italic 400 clamp(34px,4vw,46px)/1.05 var(--display);color:var(--ink)}
+.part-head p{font:500 12px/1.5 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.tday{display:grid;grid-template-columns:62px 1fr;gap:18px;padding:4px 0 18px;border-bottom:1px solid var(--sage-light)}
+.tday:last-child{border-bottom:0}
+.tday .d{display:grid;justify-items:center;align-content:start;line-height:1;padding-top:4px}
+.tday .d small{font:500 10px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.tday .d b{font:400 32px/1.1 var(--display);color:var(--ink);margin:3px 0 2px}
+.tday h4{margin:0 0 4px;font:italic 500 21px/1.25 var(--display);color:var(--sage-deep)}
+.tday p{font-size:15px;line-height:1.6;color:var(--ink)}
+.tday p + p{margin-top:6px}
+.tday.key h4{color:var(--ink)}
+.guides{display:grid;gap:16px;justify-items:center;text-align:center;padding-top:8px}
+.guides p{font:italic 400 22px/1.3 var(--display)}
+.guide-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media (max-width:760px){
+  .parts{grid-template-columns:1fr}
+  .tday{grid-template-columns:52px 1fr;gap:14px}
+  .tday .d b{font-size:28px}
+  .trip-intro{font-size:15.5px}
+}
+
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
 .reveal.in{opacity:1;transform:none}
 
@@ -377,7 +408,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
     <svg id="bloom" class="ink" viewBox="0 0 300 600" aria-hidden="true"></svg>
 
     <!-- 1 · Invitation and full names -->
-    <section class="scene" data-a="0" data-b=".2" id="top">
+    <section class="scene" data-a="0" data-b=".25" id="top">
       <div class="inner">
         <p class="invited" data-t="invited">You are invited to the wedding of</p>
         <h1 class="couple">
@@ -389,7 +420,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
     </section>
 
     <!-- 2 · Photo, names and date -->
-    <section class="scene" data-a=".2" data-b=".4" id="s-names">
+    <section class="scene" data-a=".25" data-b=".5" id="s-names">
       <div class="inner two">
         <div class="arch"><img id="couplePhoto" src="photo.jpg" width="1400" height="1867" alt="Ana Paula and Duncan in the Andes near Cuenca" data-ta="coupleAlt"></div>
         <div class="names-text">
@@ -403,7 +434,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
     </section>
 
     <!-- 3 · The wedding day -->
-    <section class="scene" data-a=".4" data-b=".6" id="s-day">
+    <section class="scene" data-a=".5" data-b=".75" id="s-day">
       <div class="inner two day-grid">
         <div class="day-head">
           <div class="kicker" data-t="dayKicker">The wedding day</div>
@@ -423,7 +454,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
     </section>
 
     <!-- 4 · The venue -->
-    <section class="scene" data-a=".6" data-b=".8" id="s-venue">
+    <section class="scene" data-a=".75" data-b="1" id="s-venue">
       <div class="inner">
         <div class="venue-text">
           <h2 class="h2" data-t="infoTitle">Details for the day</h2>
@@ -446,36 +477,42 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
       </div>
     </section>
 
-    <!-- 5 · The week -->
-    <section class="scene" data-a=".8" data-b="1" id="s-week">
-      <div class="inner">
-        <h2 class="h2" data-t="travelTitle">Plan your trip</h2>
-        <div class="week">
-          <div class="day"><div class="d" data-day="2027-08-12"></div><div><h3 data-t="d1Title">Welcome get-together</h3><p data-t="d1Text">Dinner and a little party so everyone can mix and get to know each other.</p></div></div>
-          <div class="day"><div class="d" data-day="2027-08-13"></div><div><h3 data-t="d2Title">City tour</h3><p data-t="d2Text">Sightseeing around Cuenca's best-known landmarks.</p></div></div>
-          <div class="day key"><div class="d" data-day="2027-08-14"></div><div><h3 data-t="d3Title">The wedding</h3><p data-t="d3Text">At Hostería Dos Chorreras.</p></div></div>
-          <div class="day"><div class="d" data-day="2027-08-15"></div><div><h3 data-t="d4Title">Brunch and a relaxing activity</h3><p data-t="d4Text">A slow, relaxing day after the celebration.</p></div></div>
-        </div>
-        <p class="week-note" data-t="weekNote">We'll share more details closer to the date. Plan to arrive by Wednesday, August 11, so you're settled in for Thursday.</p>
-      </div>
-    </section>
-
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span data-t="scroll">Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   </div>
 </div>
 
 <div class="after">
+  <section class="block trip" id="trip">
+    <div class="wrap trip-wrap">
+      <div class="trip-head">
+        <div class="kicker reveal" data-t="tripKicker">The trip</div>
+        <h2 class="h2 reveal" data-t="travelTitle">Plan your trip</h2>
+        <div class="trip-intro reveal">
+          <p data-t="tripP1"></p>
+          <p data-t="tripP2"></p>
+        </div>
+        <p class="trip-split reveal" data-t="tripSplit"></p>
+      </div>
+      <div class="parts" id="parts"></div>
+      <div class="guides reveal">
+        <p data-t="guidesLead">More information (costs, details, etc.):</p>
+        <div class="guide-links">
+          <a class="btn" id="guideEn" href="guides/Cuenca-Galapagos-Trip-Guide-2027-EN.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6.5 9.5l2 2 2-2 M8.5 7v4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Trip guide · English</a>
+          <a class="btn ghost" id="guideEs" href="guides/Cuenca-Galapagos-Guia-de-Viaje-2027-ES.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6.5 9.5l2 2 2-2 M8.5 7v4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Guía de viaje · Español</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block sage-band" id="travel">
     <div class="wrap" style="display:grid;gap:34px;justify-items:center">
       <div class="kicker reveal" data-t="tipsKicker">Travel</div>
       <h2 class="h2 reveal" data-t="tipsTitle">Good to know</h2>
-      <p class="sub reveal" data-t="travelIntro">Many of you will be travelling a long way, so we're planning activities before and after the wedding to make the trip worth it.</p>
       <div class="tips">
         <div class="tip reveal" style="--delay:.0s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6 1 6-9 3 1-3 9 7 1 3-3 2 1-2 5-5 2-17-4z"/></svg><h3 data-t="flightsH">Flights</h3><p data-t="flightsT"></p></div>
         <div class="tip reveal" style="--delay:.12s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v2M12 19v2M3 12h2M5.6 5.6l1.4 1.4M18.4 5.6L17 7M5.6 18.4L7 17M11 26h14a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 11 26z"/></svg><h3 data-t="weatherH">Weather</h3><p data-t="weatherT"></p></div>
         <div class="tip reveal" style="--delay:.24s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 28V10l11-6 11 6v18zM5 28h22M13 28v-7h6v7M10 14h3M19 14h3"/></svg><h3 data-t="hotelsH">Hotels</h3><p data-t="hotelsT"></p></div>
-        <div class="tip reveal" style="--delay:.36s"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2M3 27c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2M16 18c0-6 2-10 6-12M22 6c-3 0-6 1-7 3M22 6c1 2 1 4 0 6M22 6c-2 1-4 3-4 5"/></svg><h3>Galápagos</h3><p data-t="galT"></p></div>
       </div>
     </div>
   </section>
@@ -548,6 +585,24 @@ const T = {
     hotelsH:"Hotels", hotelsT:"We're negotiating the best rates we can at hotels in Cuenca and will share them with you soon.",
     galT:"Thinking of adding a trip to the Galápagos? We'll find a good travel agent to help you arrange it.",
     coupleAlt:"Ana Paula and Duncan in the Andes near Cuenca", venueAlt:"Hostería Dos Chorreras, a mountain lodge beside a lake in the Cajas highlands",
+    tripKicker:"The trip",
+    tripP1:"We know many of you are coming from far away, and we truly appreciate it. That's why we've put together a series of activities to make the trip worth it. Everything is recommended, and you're welcome to join whatever fits your schedule and preferences.",
+    tripP2:"We're also working with a travel agency we trust, Mompotravel, who help in both English and Spanish. They can book everything in the itinerary below for you, along with any other arrangements you may need.",
+    tripSplit:"We've split the trip into two parts:",
+    guidesLead:"More information (costs, details, etc.):",
+    parts:[
+      {n:"Part 1", title:"Cuenca", sub:"5 days, 4 nights", days:[
+        ["2027-08-12","Welcome night",["Duncan will host a “gentlemen only dinner” with traditional food and drinks at El Guajibamba.","Ana Paula will get together with the girls at a restaurant with a view over the city."]],
+        ["2027-08-13","City tour",[]],
+        ["2027-08-14","The wedding",[],1],
+        ["2027-08-15","Free day",["A free day in Cuenca to rest after the party."]]]},
+      {n:"Part 2", title:"Galápagos", sub:"16 – 20 August", days:[
+        ["2027-08-16","To the Galápagos",["At 6:45 AM we'll take a van to Guayaquil for the 11:49 AM flight to the Galápagos. We'll be in Santa Cruz for lunch, followed by a tour of the island's highlands, with its lava tunnels and craters."]],
+        ["2027-08-17","Isabela",["A ferry to Isabela, through the wetlands and other protected areas, where we can see endemic species such as white-tip reef sharks, sea lions and blue-footed boobies. Then snorkeling in the bay."]],
+        ["2027-08-18","Tortuga Bay & Darwin Station",["Tortuga Bay, the most famous white-sand beach in the Galápagos, and in the afternoon the Charles Darwin Research Station."]],
+        ["2027-08-19","Las Grietas",["Las Grietas and Playa de los Alemanes, or an optional trip to another island."]],
+        ["2027-08-20","Heading home",[]]]}
+    ],
     rsvpKicker:"RSVP", formTitle:"Will you be there?", plusOne:"Plus-ones are welcome!",
     nameLabel:"Your name", emailLabel:"Email", emailHint:"So we can send you the formal invitation.", guestsLabel:"Number of guests (including you)",
     yes:"Yes, I'll be there", no:"Sorry, I can't make it", send:"Send reply",
@@ -577,6 +632,24 @@ const T = {
     hotelsH:"Hoteles", hotelsT:"Estamos negociando las mejores tarifas en hoteles de Cuenca y pronto te pasaremos la información.",
     galT:"¿Quieres aprovechar el viaje para conocer Galápagos? Buscaremos una buena agencia de viajes que te ayude con todo.",
     coupleAlt:"Ana Paula y Duncan en los Andes, cerca de Cuenca", venueAlt:"Hostería Dos Chorreras, una hostería de montaña junto a una laguna en el Cajas",
+    tripKicker:"El viaje",
+    tripP1:"Sabemos que muchos vienen de lejos, lo cual valoramos muchísimo. Por eso hemos organizado una serie de actividades para que el viaje valga la pena. Todas son recomendadas, y son bienvenidos a unirse según su disponibilidad y preferencia.",
+    tripP2:"Además, contamos con la ayuda de una agencia de viajes de confianza que atiende en inglés y en español: Mompotravel. Ellos pueden ayudarte con las reservas de todo el itinerario que te indicamos, así como con cualquier otro arreglo que necesites.",
+    tripSplit:"Hemos dividido el viaje en dos partes:",
+    guidesLead:"Más información (costos, detalles, etc.):",
+    parts:[
+      {n:"Parte 1", title:"Cuenca", sub:"5 días, 4 noches", days:[
+        ["2027-08-12","Noche de bienvenida",["Duncan tendrá una “gentlemen only dinner” con comida típica y drinks en El Guajibamba.","Ana Paula se reunirá con las chicas en un restaurante con vista a la ciudad."]],
+        ["2027-08-13","Tour por la ciudad",[]],
+        ["2027-08-14","La boda",[],1],
+        ["2027-08-15","Día libre",["Un día libre en Cuenca para descansar después de la fiesta."]]]},
+      {n:"Parte 2", title:"Galápagos", sub:"16 – 20 de agosto", days:[
+        ["2027-08-16","Rumbo a Galápagos",["A las 6:45 AM tomaremos una van hacia Guayaquil para el vuelo a Galápagos de las 11:49 AM. Estaremos en Santa Cruz para el almuerzo, seguido de una excursión por la parte alta de la isla, visitando túneles de lava y cráteres."]],
+        ["2027-08-17","Isabela",["Tomaremos un ferry hacia Isabela, pasando por los humedales y otras zonas protegidas, donde podremos ver especies endémicas como tiburones de punta blanca, lobos marinos y piqueros de patas azules. Seguido de snorkel en la bahía."]],
+        ["2027-08-18","Tortuga Bay y Estación Darwin",["Tortuga Bay, la playa de arena blanca más famosa de Galápagos, y en la tarde la Estación Científica Charles Darwin."]],
+        ["2027-08-19","Las Grietas",["Visita a Las Grietas y Playa de los Alemanes, o una excursión opcional a otra isla."]],
+        ["2027-08-20","Regreso",[]]]}
+    ],
     rsvpKicker:"Confirmación", formTitle:"¿Nos acompañas?", plusOne:"¡Tu +1 es bienvenido!",
     nameLabel:"Tu nombre", emailLabel:"Correo electrónico", emailHint:"Para enviarte la invitación formal.", guestsLabel:"Número de invitados (incluyéndote a ti)",
     yes:"Sí, ahí estaré", no:"Qué pena, no podré ir", send:"Enviar respuesta",
@@ -595,6 +668,21 @@ function tick(){
   const c = $("count"); c.setAttribute("aria-label", t("countdown"));
   c.innerHTML = [[d,t("days")],[h,t("hours")]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
 }
+function renderTrip(){
+  const o = {timeZone:"America/Guayaquil"};
+  const day = iso => { const d = new Date(iso + "T12:00:00-05:00"), f = x => d.toLocaleDateString(t("locale"),{...o,...x}).replace(".","");
+    return `<div class="d"><small>${f({weekday:"short"})}</small><b>${f({day:"numeric"})}</b><small>${f({month:"short"})}</small></div>`; };
+  $("parts").innerHTML = t("parts").map(pt => `<div class="part reveal${tripShown ? " in" : ""}">
+    <div class="part-head"><span class="caps">${pt.n}</span><h3>${pt.title}</h3><p>${pt.sub}</p></div>
+    ${pt.days.map(([iso,h,ps,key]) => `<div class="tday${key?" key":""}">${day(iso)}<div><h4>${h}</h4>${ps.map(x=>`<p>${x}</p>`).join("")}</div></div>`).join("")}
+  </div>`).join("");
+  document.querySelectorAll(".trip-intro [data-t]").forEach(p => p.innerHTML = p.textContent.replace("Mompotravel","<b>Mompotravel</b>"));
+  // the guide in the page's language comes first and filled
+  $("guideEn").classList.toggle("ghost", lang !== "en"); $("guideEs").classList.toggle("ghost", lang !== "es");
+  $("guideEn").style.order = lang === "en" ? 0 : 1;
+  if(!tripShown && window.io) document.querySelectorAll(".part.reveal").forEach(el => io.observe(el));
+}
+let tripShown = false;
 function applyLang(l){
   lang = T[l] ? l : "en";
   document.documentElement.lang = lang;
@@ -611,6 +699,7 @@ function applyLang(l){
   $("submitBtn").textContent = t("send");
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   if(lastStatus) setStatus(lastStatus.key, lastStatus.cls);
+  renderTrip();
   tick();
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
@@ -767,11 +856,11 @@ function render(p){
     if(s.id === "s-week"){ days.forEach((d,k) => { const v = ss(-.2 + k*.12, .02 + k*.12, local); d.style.opacity = v.toFixed(3); d.style.transform = `translateX(${((1-v)*-26).toFixed(1)}px)`; }); }
   });
   // the dandelion lifts away and fades as the story moves on
-  const bo = .55*(1 - ss(.3,.46,p));
+  const bo = .55*(1 - ss(.36,.56,p));
   bloom.style.opacity = bo.toFixed(3);
   bloom.style.transform = `translate(-50%,calc(-50% - ${(p*120).toFixed(1)}px)) scale(${(1 + p*.35).toFixed(3)})`;
   corners.forEach((c,i) => c.style.transform = `translate(${((i%2?1:-1)*p*24).toFixed(1)}px,${((i<2?-1:1)*p*24).toFixed(1)}px)`);
-  const idx = Math.min(4, Math.floor(p*5 + .02));
+  const idx = Math.min(3, Math.floor(p*4 + .02));
   dots.forEach((d,i) => d.classList.toggle("on", i === idx));
   $("scrollHint").style.opacity = opened ? (1 - ss(.9,.98,p)).toFixed(2) : 0;
 }
@@ -793,7 +882,7 @@ $("brand").addEventListener("click", e => { e.preventDefault(); scrollTo({top:0,
 document.querySelector('.pill[href="#rsvp"]').addEventListener("click", e => { e.preventDefault(); $("rsvp").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); });
 
 // sections after the story fade up as they come into view
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+window.io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); if(e.target.classList.contains("part")) tripShown = true; } }), {threshold:.08});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 /* ---------- Dandelion seeds drifting across the page ---------- */
