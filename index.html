@@ -160,6 +160,12 @@ body.opened .corner{opacity:1}
 .arch{position:relative;width:min(100%,360px);aspect-ratio:3/4;justify-self:center}
 .arch::before{content:"";position:absolute;inset:-12px;border:1px solid var(--sage);border-radius:999px 999px 6px 6px;opacity:.8}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;border-radius:999px 999px 4px 4px;will-change:clip-path,transform}
+.names-text{display:grid;justify-items:center;gap:18px;text-align:center}
+.names-text .names{font-size:clamp(40px,6.2vw,84px)}
+.bigdate{font:400 clamp(54px,10vw,120px)/1 var(--display);letter-spacing:.02em;color:var(--ink);font-variant-numeric:lining-nums}
+.bigdate i{font-style:normal;color:var(--sage);margin:0 .18em;font-size:.6em;vertical-align:.25em}
+.day-place{display:grid;gap:6px;justify-items:center}
+.cal-menu{left:50%;transform:translateX(-50%)}
 .us-text{display:grid;gap:20px;justify-items:start}
 .us-text .lede{font-size:clamp(26px,3.6vw,40px);max-width:18ch}
 .us-text p.body{max-width:44ch;color:var(--muted);font-size:16px}
@@ -251,6 +257,8 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 @media (max-width:760px){
   .two{grid-template-columns:1fr;text-align:center;justify-items:center;gap:22px}
   .us-text,.venue-text{justify-items:center}
+  .names-text{gap:12px}
+  .names-text .names{font-size:clamp(36px,10vw,56px)}
   .arch{width:auto;height:min(36svh,330px)}
   .us-text{gap:14px}
   .us-text p.body{font-size:15px}
@@ -353,33 +361,39 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
       </div>
     </section>
 
-    <!-- 2 · Names and date -->
+    <!-- 2 · Photo, names and date -->
     <section class="scene" data-a=".2" data-b=".4" id="s-names">
-      <div class="inner">
-        <p class="names" id="namesEl"><span data-k="name1">Ana Paula</span><span class="amp">&amp;</span><span data-k="name2">Duncan</span></p>
-        <div class="rule" aria-hidden="true"><i></i></div>
-        <div class="when" id="when">Saturday, August 14, 2027</div>
-        <div class="where"><span data-k="city">Cuenca • Azuay • Ecuador</span></div>
+      <div class="inner two">
+        <div class="arch"><img id="couplePhoto" src="photo.jpg" width="1400" height="1867" alt="Ana Paula and Duncan in the Andes near Cuenca" data-ta="coupleAlt"></div>
+        <div class="names-text">
+          <p class="names" id="namesEl"><span data-k="name1">Ana Paula</span><span class="amp">&amp;</span><span data-k="name2">Duncan</span></p>
+          <div class="rule" aria-hidden="true"><i></i></div>
+          <div class="when" id="when">Saturday, August 14, 2027</div>
+          <div class="where"><span data-k="city">Cuenca • Azuay • Ecuador</span></div>
+        </div>
       </div>
     </section>
 
-    <!-- 3 · Photo, note and countdown -->
-    <section class="scene" data-a=".4" data-b=".6" id="s-us">
-      <div class="inner two">
-        <div class="arch"><img id="couplePhoto" src="photo.jpg" width="1400" height="1867" alt="Ana Paula and Duncan in the Andes near Cuenca" data-ta="coupleAlt"></div>
-        <div class="us-text">
-          <div class="kicker" style="padding-left:0" data-t="usKicker">With love</div>
-          <p class="lede" data-t="intro">The formal invitation will follow soon; for now, just let us know if you think you can make it.</p>
-          <div class="count" id="count" aria-label="Countdown to the wedding"></div>
-          <details class="cal" id="cal">
-            <summary class="btn ghost"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v10.5H2z M2 6.5h12 M5 1.5v3.5 M11 1.5v3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span data-t="calBtn">Add to calendar</span></summary>
-            <div class="cal-menu">
-              <a id="cal-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
-              <a id="cal-ics" href="wedding.ics" target="_blank" rel="noopener"><span data-t="calApple" style="color:inherit;font-weight:500;font-size:15px">Apple / iPhone</span><span>.ics</span></a>
-              <a id="cal-outlook" href="#" target="_blank" rel="noopener">Outlook</a>
-            </div>
-          </details>
+    <!-- 3 · The wedding day -->
+    <section class="scene" data-a=".4" data-b=".6" id="s-day">
+      <div class="inner">
+        <div class="kicker" data-t="dayKicker">The wedding day</div>
+        <div class="bigdate" aria-hidden="true">14<i>·</i>08<i>·</i>2027</div>
+        <div class="when" id="when2">Saturday, August 14, 2027</div>
+        <div class="rule" aria-hidden="true"><i></i></div>
+        <div class="day-place">
+          <div class="vname" data-k="venue">Hostería Dos Chorreras</div>
+          <div class="caps" style="color:var(--muted)">Km 21 · Vía al Cajas · Cuenca</div>
         </div>
+        <div class="count" id="count" aria-label="Countdown to the wedding"></div>
+        <details class="cal" id="cal">
+          <summary class="btn ghost"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v10.5H2z M2 6.5h12 M5 1.5v3.5 M11 1.5v3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span data-t="calBtn">Add to calendar</span></summary>
+          <div class="cal-menu">
+            <a id="cal-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
+            <a id="cal-ics" href="wedding.ics" target="_blank" rel="noopener"><span data-t="calApple" style="color:inherit;font-weight:500;font-size:15px">Apple / iPhone</span><span>.ics</span></a>
+            <a id="cal-outlook" href="#" target="_blank" rel="noopener">Outlook</a>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -480,7 +494,7 @@ const $ = id => document.getElementById(id);
 const T = {
   en: {
     locale:"en-US", tagline:"You are invited", invited:"You are invited to the wedding of", openHint:"Tap to open", openLabel:"Open the invitation", scroll:"Scroll", navRsvp:"RSVP",
-    lede:"We are getting married, and we want you there!", usKicker:"With love",
+    lede:"We are getting married, and we want you there!", usKicker:"With love", dayKicker:"The wedding day",
     intro:"The formal invitation will follow soon; for now, just let us know if you think you can make it.",
     calBtn:"Add to calendar", calApple:"Apple / iPhone", calTitle:"Ana Paula & Duncan’s wedding",
     days:"days", hours:"hours", countdown:"Countdown to the wedding",
@@ -509,7 +523,7 @@ const T = {
   },
   es: {
     locale:"es-EC", tagline:"Te invitamos", invited:"Te invitamos a la boda de", openHint:"Toca para abrir", openLabel:"Abrir la invitación", scroll:"Desliza", navRsvp:"Confirmar",
-    lede:"¡Nos casamos y queremos que estés ahí!", usKicker:"Con cariño",
+    lede:"¡Nos casamos y queremos que estés ahí!", usKicker:"Con cariño", dayKicker:"El día de la boda",
     intro:"Pronto te enviaremos la invitación formal; por ahora, solo cuéntanos si crees que podrás acompañarnos.",
     calBtn:"Agregar al calendario", calApple:"Apple / iPhone", calTitle:"Boda de Ana Paula y Duncan",
     days:"días", hours:"horas", countdown:"Cuenta regresiva para la boda",
@@ -565,7 +579,7 @@ function applyLang(l){
     const f = x => d.toLocaleDateString(t("locale"),{...o,...x}).replace(".","");
     el.innerHTML = `<small>${f({weekday:"short"})}</small><b>${f({day:"numeric"})}</b><small>${f({month:"short"})}</small>`;
   });
-  $("when").textContent = longDate();
+  $("when").textContent = longDate(); $("when2").textContent = longDate();
   $("lg-attend").textContent = longDate();
   $("submitBtn").textContent = t("send");
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
@@ -719,8 +733,8 @@ function render(p){
     s.style.pointerEvents = o > .6 ? "auto" : "none";
     s.style.transform = `translateY(${((1-inn)*46 - out*46).toFixed(1)}px)`;
     const local = Math.min(1, Math.max(0, (p - a)/(b - a)));
-    if(s.id === "s-names"){ names.style.setProperty("--ls", (.22 - .16*ss(-.25,.45,local)).toFixed(3)+"em"); }
-    if(s.id === "s-us"){ const v = ss(-.25,.35,local); photo.style.clipPath = `inset(${((1-v)*100).toFixed(1)}% 0 0 0 round 999px 999px 4px 4px)`; photo.style.transform = `scale(${(1.14-.14*v).toFixed(3)})`; }
+    if(s.id === "s-names"){ names.style.setProperty("--ls", (.22 - .16*ss(-.25,.45,local)).toFixed(3)+"em");
+      const v = ss(-.25,.35,local); photo.style.clipPath = `inset(${((1-v)*100).toFixed(1)}% 0 0 0 round 999px 999px 4px 4px)`; photo.style.transform = `scale(${(1.14-.14*v).toFixed(3)})`; }
     if(s.id === "s-venue"){ const v = ss(-.25,.45,local); venuePic.style.clipPath = `circle(${(14+62*v).toFixed(1)}% at 50% 50%)`; venueImg.style.transform = `scale(${(1.3-.24*v).toFixed(3)})`; }
     if(s.id === "s-week"){ days.forEach((d,k) => { const v = ss(-.2 + k*.12, .02 + k*.12, local); d.style.opacity = v.toFixed(3); d.style.transform = `translateX(${((1-v)*-26).toFixed(1)}px)`; }); }
   });
