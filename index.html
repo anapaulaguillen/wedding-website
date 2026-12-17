@@ -173,6 +173,7 @@ body.opened .corner{opacity:1}
 .sched b{font:400 20px/1.2 var(--display);color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums}
 .sched p{font-size:14px;line-height:1.45;color:var(--muted)}
 .sched h3{font:italic 500 21px/1.2 var(--display);color:var(--sage-deep)}
+.sched li.minor h3{font-size:17px}
 .us-text{display:grid;gap:20px;justify-items:start}
 .us-text .lede{font-size:clamp(26px,3.6vw,40px);max-width:18ch}
 .us-text p.body{max-width:44ch;color:var(--muted);font-size:16px}
@@ -264,6 +265,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
   .sched b{font-size:17px}
   .sched p{font-size:12.5px}
   .sched h3{font-size:18px}
+  .sched li.minor h3{font-size:15px}
   .names-text .names{font-size:clamp(36px,10vw,56px)}
   .arch{width:auto;height:min(36svh,330px)}
   .us-text{gap:14px}
@@ -396,11 +398,11 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
           </div>
         </div>
         <ol class="sched" aria-label="Schedule">
-          <li><b>4:00 PM</b><div><h3 data-t="s1">Outbound Transfer</h3><p data-t="s1t">From downtown Cuenca to the Hostería</p></div></li>
+          <li class="minor"><b>4:00 PM</b><div><h3 data-t="s1">Outbound Transfer</h3><p data-t="s1t">From downtown Cuenca to the Hostería</p></div></li>
           <li><b>5:00 PM</b><div><h3 data-t="s2">Ceremony</h3><p data-t="s2t">At Hostería Dos Chorreras</p></div></li>
           <li><b>6:00 PM</b><div><h3 data-t="s3">Reception</h3><p data-t="s3t">Salón Quinoas, Hostería Dos Chorreras</p></div></li>
-          <li><b>11:30 PM</b><div><h3 data-t="s4">Return Transfer 1</h3><p data-t="s4t">Back to Cuenca</p></div></li>
-          <li><b>1:00 AM</b><div><h3 data-t="s5">Return Transfer 2</h3><p data-t="s5t">Back to Cuenca</p></div></li>
+          <li class="minor"><b>11:30 PM</b><div><h3 data-t="s4">Return Transfer 1</h3><p data-t="s4t">From the Hostería to downtown Cuenca</p></div></li>
+          <li class="minor"><b>1:00 AM</b><div><h3 data-t="s5">Return Transfer 2</h3><p data-t="s5t">From the Hostería to downtown Cuenca</p></div></li>
         </ol>
       </div>
     </section>
@@ -502,7 +504,7 @@ const $ = id => document.getElementById(id);
 const T = {
   en: {
     locale:"en-US", tagline:"You are invited", invited:"You are invited to the wedding of", openHint:"Tap to open", openLabel:"Open the invitation", scroll:"Scroll", navRsvp:"RSVP",
-    lede:"We are getting married, and we want you there!", usKicker:"With love", dayKicker:"The wedding day", s1:"Outbound Transfer", s1t:"From downtown Cuenca to the Hostería", s2:"Ceremony", s2t:"At Hostería Dos Chorreras", s3:"Reception", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Return Transfer 1", s4t:"Back to Cuenca", s5:"Return Transfer 2", s5t:"Back to Cuenca",
+    lede:"We are getting married, and we want you there!", usKicker:"With love", dayKicker:"The wedding day", s1:"Outbound Transfer", s1t:"From downtown Cuenca to the Hostería", s2:"Ceremony", s2t:"At Hostería Dos Chorreras", s3:"Reception", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Return Transfer 1", s4t:"From the Hostería to downtown Cuenca", s5:"Return Transfer 2", s5t:"From the Hostería to downtown Cuenca",
     intro:"The formal invitation will follow soon; for now, just let us know if you think you can make it.",
     calBtn:"Add to calendar", calApple:"Apple / iPhone", calTitle:"Ana Paula & Duncan’s wedding",
     days:"days", hours:"hours", countdown:"Countdown to the wedding",
@@ -531,7 +533,7 @@ const T = {
   },
   es: {
     locale:"es-EC", tagline:"Te invitamos", invited:"Te invitamos a la boda de", openHint:"Toca para abrir", openLabel:"Abrir la invitación", scroll:"Desliza", navRsvp:"Confirmar",
-    lede:"¡Nos casamos y queremos que estés ahí!", usKicker:"Con cariño", dayKicker:"El día de la boda", s1:"Transfer de Ida", s1t:"Desde el Centro de Cuenca hasta la Hostería", s2:"Ceremonia", s2t:"En la Hostería Dos Chorreras", s3:"Recepción", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Transfer de Regreso 1", s4t:"Hasta Cuenca", s5:"Transfer de Regreso 2", s5t:"Hasta Cuenca",
+    lede:"¡Nos casamos y queremos que estés ahí!", usKicker:"Con cariño", dayKicker:"El día de la boda", s1:"Transfer de Ida", s1t:"Desde el Centro de Cuenca hasta la Hostería", s2:"Ceremonia", s2t:"En la Hostería Dos Chorreras", s3:"Recepción", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Transfer de Regreso 1", s4t:"Desde la Hostería hasta el Centro de Cuenca", s5:"Transfer de Regreso 2", s5t:"Desde la Hostería hasta el Centro de Cuenca",
     intro:"Pronto te enviaremos la invitación formal; por ahora, solo cuéntanos si crees que podrás acompañarnos.",
     calBtn:"Agregar al calendario", calApple:"Apple / iPhone", calTitle:"Boda de Ana Paula y Duncan",
     days:"días", hours:"horas", countdown:"Cuenta regresiva para la boda",
