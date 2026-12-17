@@ -304,6 +304,21 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 .contact a.wa{margin:-6px 0 4px 30px;font-size:13px;font-weight:600;color:var(--sage-deep);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:860px){.contacts{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
 
+/* ---------- Gifts ---------- */
+.gifts-intro{max-width:60ch;font-size:16.5px}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;text-align:left}
+.gift{border:1px solid var(--sage-light);border-radius:2px;padding:26px 24px;display:grid;gap:12px;align-content:start;background:rgba(255,255,255,.55)}
+.gift > svg{width:30px;height:30px;fill:none;stroke:var(--sage-deep);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.gift h3{font:italic 500 22px/1.2 var(--display);color:var(--sage-deep)}
+.gift p{font-size:15px;color:var(--ink)}
+.gift dl{margin:0;display:grid;gap:2px}
+.gift dt{font:500 10.5px/1.6 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.gift dt:first-child{margin-top:0}
+.gift dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15.5px;font-weight:500;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.copy{font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);background:none;border:1px solid var(--sage);border-radius:999px;padding:7px 11px;cursor:pointer;min-height:30px}
+.copy:hover{background:var(--sage-tint)}
+@media (max-width:860px){.gifts{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
+
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
 .reveal.in{opacity:1;transform:none}
 
@@ -550,7 +565,39 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
     </div>
   </section>
 
-  <section class="block" id="rsvp">
+  <section class="block" id="gifts">
+    <div class="wrap" style="display:grid;gap:30px;justify-items:center">
+      <div class="kicker reveal" data-t="giftsKicker">Gifts</div>
+      <h2 class="h2 reveal" data-t="giftsTitle">Gifts</h2>
+      <p class="sub gifts-intro reveal" data-t="giftsIntro"></p>
+      <div class="gifts">
+        <div class="gift reveal">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12l12-7 12 7zM6 12v11M11 12v11M16 12v11M21 12v11M26 12v11M3 26h26"/></svg>
+          <h3 data-t="giftBankH">Bank transfer (Ecuador)</h3>
+          <dl>
+            <dt data-t="giftBank">Bank</dt><dd>Banco Pichincha</dd>
+            <dt data-t="giftAccount">Savings account</dt><dd><span>22000435454</span><button type="button" class="copy" data-copy="22000435454" data-t="copy">Copy</button></dd>
+            <dt data-t="giftHolder">Account holder</dt><dd>Ana Paula Guillen</dd>
+            <dt>C.I.</dt><dd>0105753271</dd>
+          </dl>
+        </div>
+        <div class="gift reveal" style="--delay:.12s">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24v16H4zM4 9l12 9 12-9"/></svg>
+          <h3>Interac e-Transfer (Canada)</h3>
+          <dl>
+            <dt data-t="giftSendTo">Send to</dt><dd><span>anapaulag7@hotmail.com</span><button type="button" class="copy" data-copy="anapaulag7@hotmail.com" data-t="copy">Copy</button></dd>
+          </dl>
+        </div>
+        <div class="gift reveal" style="--delay:.24s">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22v5H5zM7 18h18v10H7zM16 13v15M16 13c-2-5-8-6-8-2s6 2 8 2c2 0 8 2 8-2s-6-3-8 2"/></svg>
+          <h3 data-t="giftVenueH">At the venue</h3>
+          <p data-t="giftVenueT">Physical gifts and envelopes are also welcome at the venue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sage-band" id="rsvp">
     <div class="kicker reveal" data-t="rsvpKicker">RSVP</div>
     <h2 class="h2 reveal" data-t="formTitle">Will you be there?</h2>
     <p class="plus-one reveal" data-t="plusOne">Plus-ones are welcome!</p>
@@ -638,6 +685,10 @@ const T = {
     ],
     contactKicker:"Questions?", contactTitle:"Get in touch", contactSub:"If you have any questions, you can reach out to:",
     roleGroom:"The groom", roleBride:"The bride", roleAgent:"Travel agent · Mompotravel", phoneLabel:"Phone / WhatsApp", emailShort:"Email", waLink:"Message on WhatsApp",
+    giftsKicker:"With gratitude", giftsTitle:"Gifts",
+    giftsIntro:"Celebrating our big day with you means the world to us, and your presence is truly gift enough. For those who have asked about giving a gift, we warmly welcome contributions through any of the following options:",
+    giftBankH:"Bank transfer (Ecuador)", giftBank:"Bank", giftAccount:"Savings account", giftHolder:"Account holder", giftSendTo:"Send to",
+    giftVenueH:"At the venue", giftVenueT:"Physical gifts and envelopes are also welcome at the venue.", copy:"Copy", copied:"Copied",
     rsvpKicker:"RSVP", formTitle:"Will you be there?", plusOne:"Plus-ones are welcome!",
     nameLabel:"Your name", emailLabel:"Email", emailHint:"So we can send you the formal invitation.", guestsLabel:"Number of guests (including you)",
     yes:"Yes, I'll be there", no:"Sorry, I can't make it", send:"Send reply",
@@ -687,6 +738,10 @@ const T = {
     ],
     contactKicker:"¿Preguntas?", contactTitle:"Escríbenos", contactSub:"Si tienes alguna pregunta, puedes contactar a:",
     roleGroom:"El novio", roleBride:"La novia", roleAgent:"Agente de viajes · Mompotravel", phoneLabel:"Teléfono / WhatsApp", emailShort:"Correo", waLink:"Escribir por WhatsApp",
+    giftsKicker:"Con gratitud", giftsTitle:"Regalos",
+    giftsIntro:"Celebrar nuestro gran día contigo significa muchísimo para nosotros, y tu presencia es el mejor regalo. Para quienes nos han preguntado por un regalo, recibimos con mucho cariño contribuciones a través de cualquiera de estas opciones:",
+    giftBankH:"Transferencia bancaria (Ecuador)", giftBank:"Banco", giftAccount:"Cuenta de ahorros", giftHolder:"Titular", giftSendTo:"Enviar a",
+    giftVenueH:"En la recepción", giftVenueT:"Tendremos un espacio para sobres y regalos físicos en el lugar del evento.", copy:"Copiar", copied:"Copiado",
     rsvpKicker:"Confirmación", formTitle:"¿Nos acompañas?", plusOne:"¡Tu +1 es bienvenido!",
     nameLabel:"Tu nombre", emailLabel:"Correo electrónico", emailHint:"Para enviarte la invitación formal.", guestsLabel:"Número de invitados (incluyéndote a ti)",
     yes:"Sí, ahí estaré", no:"Qué pena, no podré ir", send:"Enviar respuesta",
@@ -958,6 +1013,12 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   addEventListener("resize", size); size(); requestAnimationFrame(step);
 })();
 
+
+// copy buttons in the gifts section
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = t("copied"); setTimeout(() => b.textContent = t("copy"), 1800); }
+  catch(_) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+}));
 /* ---------- Reply form (replies go to a Google Sheet through Apps Script; see README.md) ---------- */
 const form = $("rsvpForm"), statusEl = $("status");
 function setStatus(key, cls){ lastStatus = {key, cls}; statusEl.textContent = t(key); statusEl.className = "status " + (cls||""); }
