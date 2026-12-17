@@ -249,6 +249,11 @@ input:focus,select:focus{border-color:var(--sage-deep);outline:none;box-shadow:0
   border:1px solid var(--sage-light);border-radius:999px;padding:10px 18px;cursor:pointer;background:var(--paper);transition:border-color .2s,background-color .2s}
 .choice input{width:auto;accent-color:var(--sage-deep);margin:0}
 .choice label:has(input:checked){border-color:var(--sage-deep);background:var(--sage-tint)}
+.extras{display:grid;gap:20px;padding-top:4px}
+.yn{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.howmany{display:flex!important;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--ink);font-weight:400}
+.howmany[hidden]{display:none!important}
+.howmany select{width:auto;min-width:72px;padding:9px 10px}
 .hint{font-size:13px;color:var(--muted)}
 #f-guests{max-width:140px}
 .status{font-size:15px;min-height:1.4em}
@@ -615,6 +620,38 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
         <label for="f-guests" data-t="guestsLabel">Number of guests (including you)</label>
         <select id="f-guests" name="guests"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
       </div>
+      <div id="extraFields" class="extras">
+        <div class="field extra">
+          <span class="legend" id="lg-galapagos" data-t="qGalapagos"></span>
+          <div class="yn">
+            <div class="choice" role="radiogroup" aria-labelledby="lg-galapagos">
+              <label><input type="radio" name="galapagos" value="yes"> <span data-t="ynYes">Yes</span></label>
+              <label><input type="radio" name="galapagos" value="no"> <span data-t="ynNo">No</span></label>
+            </div>
+            <label class="howmany" id="hm-galapagos" hidden><span data-t="howMany">How many people?</span><select name="galapagosCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          </div>
+        </div>
+        <div class="field extra">
+          <span class="legend" id="lg-toVenue" data-t="qToVenue"></span>
+          <div class="yn">
+            <div class="choice" role="radiogroup" aria-labelledby="lg-toVenue">
+              <label><input type="radio" name="toVenue" value="yes"> <span data-t="ynYes">Yes</span></label>
+              <label><input type="radio" name="toVenue" value="no"> <span data-t="ynNo">No</span></label>
+            </div>
+            <label class="howmany" id="hm-toVenue" hidden><span data-t="howMany">How many people?</span><select name="toVenueCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          </div>
+        </div>
+        <div class="field extra">
+          <span class="legend" id="lg-fromVenue" data-t="qFromVenue"></span>
+          <div class="yn">
+            <div class="choice" role="radiogroup" aria-labelledby="lg-fromVenue">
+              <label><input type="radio" name="fromVenue" value="yes"> <span data-t="ynYes">Yes</span></label>
+              <label><input type="radio" name="fromVenue" value="no"> <span data-t="ynNo">No</span></label>
+            </div>
+            <label class="howmany" id="hm-fromVenue" hidden><span data-t="howMany">How many people?</span><select name="fromVenueCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          </div>
+        </div>
+      </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
         <button class="btn" type="submit" id="submitBtn">Send reply</button>
         <span class="status" id="status" role="status"></span>
@@ -689,6 +726,8 @@ const T = {
     giftsIntro:"Celebrating our big day with you means the world to us, and your presence is truly gift enough. For those who have asked about giving a gift, we warmly welcome contributions through any of the following options:",
     giftBankH:"Bank transfer (Ecuador)", giftBank:"Bank", giftAccount:"Savings account", giftHolder:"Account holder", giftSendTo:"Send to",
     giftVenueH:"At the venue", giftVenueT:"Physical gifts and envelopes are also welcome at the venue.", copy:"Copy", copied:"Copied",
+    qGalapagos:"Would you like to be included in the trip to the Galápagos?", qToVenue:"Will you need transportation to the venue?", qFromVenue:"Will you need transportation from the venue?",
+    ynYes:"Yes", ynNo:"No", howMany:"How many people?", needExtras:"Please answer the Galápagos and transportation questions.",
     rsvpKicker:"RSVP", formTitle:"Will you be there?", plusOne:"Plus-ones are welcome!",
     nameLabel:"Your name", emailLabel:"Email", emailHint:"So we can send you the formal invitation.", guestsLabel:"Number of guests (including you)",
     yes:"Yes, I'll be there", no:"Sorry, I can't make it", send:"Send reply",
@@ -742,6 +781,8 @@ const T = {
     giftsIntro:"Celebrar nuestro gran día contigo significa muchísimo para nosotros, y tu presencia es el mejor regalo. Para quienes nos han preguntado por un regalo, recibimos con mucho cariño contribuciones a través de cualquiera de estas opciones:",
     giftBankH:"Transferencia bancaria (Ecuador)", giftBank:"Banco", giftAccount:"Cuenta de ahorros", giftHolder:"Titular", giftSendTo:"Enviar a",
     giftVenueH:"En la recepción", giftVenueT:"Tendremos un espacio para sobres y regalos físicos en el lugar del evento.", copy:"Copiar", copied:"Copiado",
+    qGalapagos:"¿Te gustaría unirte al viaje a Galápagos?", qToVenue:"¿Necesitarás transporte hacia el lugar del evento?", qFromVenue:"¿Necesitarás transporte de regreso desde el lugar del evento?",
+    ynYes:"Sí", ynNo:"No", howMany:"¿Cuántas personas?", needExtras:"Por favor, responde las preguntas sobre Galápagos y transporte.",
     rsvpKicker:"Confirmación", formTitle:"¿Nos acompañas?", plusOne:"¡Tu +1 es bienvenido!",
     nameLabel:"Tu nombre", emailLabel:"Correo electrónico", emailHint:"Para enviarte la invitación formal.", guestsLabel:"Número de invitados (incluyéndote a ti)",
     yes:"Sí, ahí estaré", no:"Qué pena, no podré ir", send:"Enviar respuesta",
@@ -1022,20 +1063,28 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", asyn
 /* ---------- Reply form (replies go to a Google Sheet through Apps Script; see README.md) ---------- */
 const form = $("rsvpForm"), statusEl = $("status");
 function setStatus(key, cls){ lastStatus = {key, cls}; statusEl.textContent = t(key); statusEl.className = "status " + (cls||""); }
-form.addEventListener("change", () => { $("guestsField").hidden = form.attending.value === "no"; });
+const EXTRA = ["galapagos","toVenue","fromVenue"];
+function syncForm(){
+  const no = form.attending.value === "no";
+  $("guestsField").hidden = no; $("extraFields").hidden = no;
+  EXTRA.forEach(n => $("hm-" + n).hidden = form[n].value !== "yes");
+}
+form.addEventListener("change", syncForm);
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const attending = form.attending.value;
   const data = { name: form.name.value.trim().slice(0,120), email: form.email.value.trim().slice(0,160), attending, guests: attending === "yes" ? Number(form.guests.value) : 0, lang };
+  EXTRA.forEach(n => { const v = attending === "yes" ? form[n].value : ""; data[n] = v; data[n + "Count"] = v === "yes" ? Number(form[n + "Count"].value) : 0; });
   if(!data.name){ setStatus("needName","err"); form.name.focus(); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){ setStatus("needEmail","err"); form.email.focus(); return; }
   if(!data.attending){ setStatus("needChoice","err"); return; }
+  if(attending === "yes" && EXTRA.some(n => !data[n])){ setStatus("needExtras","err"); return; }
   if(!WEDDING.rsvpUrl){ setStatus("notSetUp","err"); return; }
   const btn = $("submitBtn"); btn.disabled = true; setStatus("sending");
   try {
     // text/plain avoids a CORS preflight, which Apps Script does not answer
     await fetch(WEDDING.rsvpUrl, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data) });
-    form.reset(); $("guestsField").hidden = false;
+    form.reset(); syncForm(); $("guestsField").hidden = false; $("extraFields").hidden = false;
     setStatus(data.attending === "yes" ? "thanksYes" : "thanksNo", "ok");
   } catch(err){ setStatus("failed","err"); }
   finally { btn.disabled = false; }
