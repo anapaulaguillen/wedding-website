@@ -291,6 +291,19 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
   .trip-intro{font-size:15.5px}
 }
 
+/* ---------- Contacts ---------- */
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;text-align:left}
+.contact{background:#fff;box-shadow:var(--shadow);border-radius:2px;padding:28px 24px 24px;display:grid;gap:12px;align-content:start}
+.contact h3{font:500 24px/1.15 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.contact .role{font:italic 400 19px/1.2 var(--display);color:var(--sage-deep);margin-top:-6px;padding-bottom:10px;border-bottom:1px solid var(--sage-light)}
+.contact a{display:flex;gap:12px;align-items:flex-start;color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:500;overflow-wrap:anywhere}
+.contact a:hover{color:var(--sage-deep)}
+.contact a svg{width:18px;height:18px;flex:none;margin-top:16px;fill:none;stroke:var(--sage-deep);stroke-width:1.3;stroke-linejoin:round}
+.contact a span{display:grid}
+.contact small{font:500 10.5px/1.6 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.contact a.wa{margin:-6px 0 4px 30px;font-size:13px;font-weight:600;color:var(--sage-deep);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.contacts{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
+
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
 .reveal.in{opacity:1;transform:none}
 
@@ -506,7 +519,38 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
     </div>
   </section>
 
-  <section class="block sage-band" id="rsvp">
+  <section class="block sage-band" id="contact">
+    <div class="wrap" style="display:grid;gap:34px;justify-items:center">
+      <div class="kicker reveal" data-t="contactKicker">Questions?</div>
+      <h2 class="h2 reveal" data-t="contactTitle">Get in touch</h2>
+      <p class="sub reveal" data-t="contactSub">If you have any questions, you can reach out to:</p>
+      <div class="contacts">
+        <div class="contact reveal" style="--delay:0s">
+          <h3>Duncan</h3>
+          <p class="role" data-t="roleGroom"></p>
+          <a href="tel:+14164346331"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 2.5l2 4-1.6 1.4a9 9 0 0 0 5.2 5.2l1.4-1.6 4 2-.6 2.8c-.2.7-.8 1.2-1.5 1.2A13.5 13.5 0 0 1 2.5 4.6c0-.7.5-1.3 1.2-1.5z"/></svg><span><small data-t="phoneLabel">Phone / WhatsApp</small>+1 416 434 6331</span></a>
+          <a href="https://wa.me/14164346331" target="_blank" rel="noopener" class="wa" data-t="waLink">Message on WhatsApp</a>
+          <a href="mailto:duncan@dawmiller.ca"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 4.5h15v11h-15z M2.5 5l7.5 6 7.5-6"/></svg><span><small data-t="emailShort">Email</small>duncan@dawmiller.ca</span></a>
+        </div>
+        <div class="contact reveal" style="--delay:0.12s">
+          <h3>Ana Paula</h3>
+          <p class="role" data-t="roleBride"></p>
+          <a href="tel:+14168358606"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 2.5l2 4-1.6 1.4a9 9 0 0 0 5.2 5.2l1.4-1.6 4 2-.6 2.8c-.2.7-.8 1.2-1.5 1.2A13.5 13.5 0 0 1 2.5 4.6c0-.7.5-1.3 1.2-1.5z"/></svg><span><small data-t="phoneLabel">Phone / WhatsApp</small>+1 416 835 8606</span></a>
+          <a href="https://wa.me/14168358606" target="_blank" rel="noopener" class="wa" data-t="waLink">Message on WhatsApp</a>
+          <a href="mailto:guillenap24@gmail.com"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 4.5h15v11h-15z M2.5 5l7.5 6 7.5-6"/></svg><span><small data-t="emailShort">Email</small>guillenap24@gmail.com</span></a>
+        </div>
+        <div class="contact reveal" style="--delay:0.24s">
+          <h3>Silvia Parra</h3>
+          <p class="role" data-t="roleAgent"></p>
+          <a href="tel:+593997180846"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 2.5l2 4-1.6 1.4a9 9 0 0 0 5.2 5.2l1.4-1.6 4 2-.6 2.8c-.2.7-.8 1.2-1.5 1.2A13.5 13.5 0 0 1 2.5 4.6c0-.7.5-1.3 1.2-1.5z"/></svg><span><small data-t="phoneLabel">Phone / WhatsApp</small>+593 99 718 0846</span></a>
+          <a href="https://wa.me/593997180846" target="_blank" rel="noopener" class="wa" data-t="waLink">Message on WhatsApp</a>
+          <a href="mailto:asistencia@mompotravel.com"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 4.5h15v11h-15z M2.5 5l7.5 6 7.5-6"/></svg><span><small data-t="emailShort">Email</small>asistencia@mompotravel.com</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="rsvp">
     <div class="kicker reveal" data-t="rsvpKicker">RSVP</div>
     <h2 class="h2 reveal" data-t="formTitle">Will you be there?</h2>
     <p class="plus-one reveal" data-t="plusOne">Plus-ones are welcome!</p>
@@ -592,6 +636,8 @@ const T = {
         ["2027-08-19","Las Grietas",["Las Grietas and Playa de los Alemanes, or an optional trip to another island."]],
         ["2027-08-20","Heading home",[]]]}
     ],
+    contactKicker:"Questions?", contactTitle:"Get in touch", contactSub:"If you have any questions, you can reach out to:",
+    roleGroom:"The groom", roleBride:"The bride", roleAgent:"Travel agent · Mompotravel", phoneLabel:"Phone / WhatsApp", emailShort:"Email", waLink:"Message on WhatsApp",
     rsvpKicker:"RSVP", formTitle:"Will you be there?", plusOne:"Plus-ones are welcome!",
     nameLabel:"Your name", emailLabel:"Email", emailHint:"So we can send you the formal invitation.", guestsLabel:"Number of guests (including you)",
     yes:"Yes, I'll be there", no:"Sorry, I can't make it", send:"Send reply",
@@ -639,6 +685,8 @@ const T = {
         ["2027-08-19","Las Grietas",["Visita a Las Grietas y Playa de los Alemanes, o una excursión opcional a otra isla."]],
         ["2027-08-20","Regreso",[]]]}
     ],
+    contactKicker:"¿Preguntas?", contactTitle:"Escríbenos", contactSub:"Si tienes alguna pregunta, puedes contactar a:",
+    roleGroom:"El novio", roleBride:"La novia", roleAgent:"Agente de viajes · Mompotravel", phoneLabel:"Teléfono / WhatsApp", emailShort:"Correo", waLink:"Escribir por WhatsApp",
     rsvpKicker:"Confirmación", formTitle:"¿Nos acompañas?", plusOne:"¡Tu +1 es bienvenido!",
     nameLabel:"Tu nombre", emailLabel:"Correo electrónico", emailHint:"Para enviarte la invitación formal.", guestsLabel:"Número de invitados (incluyéndote a ti)",
     yes:"Sí, ahí estaré", no:"Qué pena, no podré ir", send:"Enviar respuesta",
