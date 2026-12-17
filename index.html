@@ -192,13 +192,13 @@ body.opened .corner{opacity:1}
 .venue-pic img{width:100%;height:100%;object-fit:cover;will-change:transform}
 .h2{font:italic 400 clamp(32px,4.6vw,50px)/1.1 var(--display);color:var(--ink)}
 .vname{font:500 clamp(20px,2.4vw,26px)/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase}
-.venue-text{display:grid;gap:16px;justify-items:start}
+.venue-text{display:grid;gap:18px;justify-items:center;width:100%}
 .venue-text p{color:var(--muted);max-width:42ch}
-.info{display:grid;gap:0;width:min(100%,460px);text-align:left;border-top:1px solid var(--sage-light)}
+.info{display:grid;gap:0;width:min(100%,560px);text-align:left;border-top:1px solid var(--sage-light)}
 .info-row{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 2px;border-bottom:1px solid var(--sage-light)}
 .info-row svg{width:28px;height:28px;margin-top:2px;fill:none;stroke:var(--sage-deep);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .info-row h3{font:italic 500 19px/1.25 var(--display);color:var(--sage-deep)}
-.info-row p{font-size:14.5px;line-height:1.55;color:var(--ink);margin-top:2px}
+.info-row p{font-size:14.5px;line-height:1.55;color:var(--ink);margin-top:2px;max-width:none}
 
 .week{display:grid;gap:0;width:min(100%,620px);text-align:left;border-top:1px solid var(--sage-light)}
 .day{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--sage-light);will-change:opacity,transform}
@@ -414,8 +414,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 
     <!-- 4 · The venue -->
     <section class="scene" data-a=".6" data-b=".8" id="s-venue">
-      <div class="inner two">
-        <div class="venue-pic" id="venuePic"><img id="venuePhoto" src="venue.jpg" width="900" height="600" alt="Hostería Dos Chorreras, a mountain lodge beside a lake in the Cajas highlands" data-ta="venueAlt"></div>
+      <div class="inner">
         <div class="venue-text">
           <h2 class="h2" data-t="infoTitle">Details for the day</h2>
           <div class="info">
@@ -736,7 +735,7 @@ setDraw(0);
 /* ---------- Scroll story ---------- */
 const track = $("track"), scenes = [...document.querySelectorAll(".scene")], dots = [...document.querySelectorAll(".dots i")];
 const bloom = $("bloom"), corners = [...document.querySelectorAll(".corner")], topbar = $("topbar");
-const photo = $("couplePhoto"), venuePic = $("venuePic"), venueImg = $("venuePhoto"), names = $("namesEl"), days = [...document.querySelectorAll(".day")], sched = [...document.querySelectorAll(".sched li")];
+const photo = $("couplePhoto"), infoRows = [...document.querySelectorAll(".info-row")], names = $("namesEl"), days = [...document.querySelectorAll(".day")], sched = [...document.querySelectorAll(".sched li")];
 let target = 0, cur = 0, raf = 0;
 function progress(){
   const r = track.getBoundingClientRect(), span = track.offsetHeight - innerHeight;
@@ -754,7 +753,7 @@ function render(p){
     if(s.id === "s-names"){ names.style.setProperty("--ls", (.22 - .16*ss(-.25,.45,local)).toFixed(3)+"em");
       const v = ss(-.25,.35,local); photo.style.clipPath = `inset(${((1-v)*100).toFixed(1)}% 0 0 0 round 999px 999px 4px 4px)`; photo.style.transform = `scale(${(1.14-.14*v).toFixed(3)})`; }
     if(s.id === "s-day"){ sched.forEach((d,k) => { const v = ss(-.25 + k*.09, -.02 + k*.09, local); d.style.opacity = v.toFixed(3); d.style.transform = `translateX(${((1-v)*26).toFixed(1)}px)`; }); }
-    if(s.id === "s-venue"){ const v = ss(-.25,.45,local); venuePic.style.clipPath = `circle(${(14+62*v).toFixed(1)}% at 50% 50%)`; venueImg.style.transform = `scale(${(1.3-.24*v).toFixed(3)})`; }
+    if(s.id === "s-venue"){ infoRows.forEach((d,k) => { const v = ss(-.25 + k*.1, -.02 + k*.1, local); d.style.opacity = v.toFixed(3); d.style.transform = `translateY(${((1-v)*18).toFixed(1)}px)`; }); }
     if(s.id === "s-week"){ days.forEach((d,k) => { const v = ss(-.2 + k*.12, .02 + k*.12, local); d.style.opacity = v.toFixed(3); d.style.transform = `translateX(${((1-v)*-26).toFixed(1)}px)`; }); }
   });
   // the dandelion lifts away and fades as the story moves on
