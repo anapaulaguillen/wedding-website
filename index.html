@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -872,7 +872,6 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
   applyLang(b.dataset.lang); try{ localStorage.setItem("lang", lang); }catch(_){}
 }));
 let saved = null; try{ saved = localStorage.getItem("lang"); }catch(_){}
-const prefersEs = (navigator.languages || [navigator.language || ""]).some(x => /^es\b/i.test(x));
 
 /* ---------- Hand-drawn dandelions and wildflowers, drawn in code ---------- */
 let seed = 7;
@@ -1123,7 +1122,7 @@ form.addEventListener("submit", async e => {
   finally { btn.disabled = false; }
 });
 
-applyLang(saved || (prefersEs ? "es" : "en"));
+applyLang(saved || "es");
 setInterval(tick, 60000);
 render(0);
 </script>
