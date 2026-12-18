@@ -53,6 +53,7 @@ h1,h2,h3,p{margin:0}
 #opening.gone{opacity:0;visibility:hidden}
 .env-stage{position:relative;display:grid;justify-items:center;gap:30px;transform:translateY(6svh)}
 .env-holder{--w:min(330px,68vw,calc(54svh * .72));position:relative;width:var(--w);aspect-ratio:.72}
+@media (min-width:900px){.env-holder{--w:min(470px,calc(68svh * .72))} .seal{width:clamp(70px,24%,108px)}}
 .envelope{position:absolute;inset:0;cursor:pointer;
   filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
 .envelope > *{position:absolute;inset:0}
