@@ -1,5 +1,7 @@
-// Paste this into your Google Sheet: Extensions > Apps Script.
-// Then Deploy > Manage deployments > edit > Version: New version (keeps the same link).
+// Setup (once): in your RSVP Google Sheet, open Extensions > Apps Script, delete what is there and paste this file. Save.
+// Then Deploy > New deployment > type "Web app", Execute as: Me, Who has access: Anyone > Deploy, and authorize.
+// Copy the Web app URL (it ends in /exec) and put it in WEDDING.rsvpUrl in index.html.
+// Later edits: Deploy > Manage deployments > edit > Version: New version (keeps the same link).
 // Each reply from the invitation site is added as a new row.
 
 const HEADERS = ["Received", "Name", "Email", "Coming", "Guests", "Language",
