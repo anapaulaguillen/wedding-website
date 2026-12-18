@@ -416,6 +416,12 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 @media (min-width:900px){
   #opening.pulled .env-card{transform:translateY(-46%)} #opening.pulled .envelope{transform:translateY(36%)} #opening.lift .env-card{transform:translateY(-46%) scale(1.06)}
 }
+/* a paper-coloured layer behind the text, so the dandelion art never sits under the words */
+.panel{background:var(--paper);border:1px solid var(--sage-light);border-radius:2px;padding:clamp(22px,3.4vw,44px) clamp(18px,3.4vw,48px);box-shadow:0 0 0 10px rgba(247,245,239,.55)}
+#top .panel{width:auto;max-width:min(100%,900px)}
+#s-venue .panel{max-width:720px}
+@media (max-width:760px){.panel{padding:18px 14px;box-shadow:0 0 0 6px rgba(247,245,239,.55)} .names-text.panel{margin-top:10px}
+  .route{gap:6px} .route .leg b{font-size:12px;white-space:normal} .route .stop b{font-size:14px}}
 </style>
 </head>
 <body class="locked paper">
@@ -483,7 +489,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 
     <!-- 1 · Invitation and full names -->
     <section class="scene" data-a="0" data-b=".25" id="top">
-      <div class="inner">
+      <div class="inner panel">
         <p class="invited" data-t="invited" data-only="en">You are invited to the wedding of</p>
         <h1 class="couple">
           <span class="person"><span class="first">Duncan</span><span class="rest">Alexander Wylie Miller</span></span>
@@ -498,7 +504,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
     <section class="scene" data-a=".25" data-b=".5" id="s-names">
       <div class="inner two">
         <div class="arch"><img id="couplePhoto" src="photo.jpg" width="1400" height="1867" alt="Ana Paula and Duncan in the Andes near Cuenca" data-ta="coupleAlt"></div>
-        <div class="names-text">
+        <div class="panel names-text">
           <p class="names" id="namesEl"><span data-k="name1">Ana Paula</span><span class="amp">&amp;</span><span data-k="name2">Duncan</span></p>
           <div class="rule" aria-hidden="true"><i></i></div>
           <div class="when" id="when">Saturday, August 14, 2027</div>
@@ -510,7 +516,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 
     <!-- 3 · The wedding day -->
     <section class="scene" data-a=".5" data-b=".75" id="s-day">
-      <div class="inner two day-grid">
+      <div class="inner two day-grid panel">
         <div class="day-head">
           <div class="kicker" data-t="dayKicker">The wedding day</div>
           <div class="bigdate" aria-hidden="true">14<i>·</i>08<i>·</i>2027</div>
@@ -530,7 +536,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 
     <!-- 4 · The venue -->
     <section class="scene" data-a=".75" data-b="1" id="s-venue">
-      <div class="inner">
+      <div class="inner panel">
         <div class="venue-text">
           <h2 class="h2" data-t="infoTitle">Details for the day</h2>
           <div class="info">
