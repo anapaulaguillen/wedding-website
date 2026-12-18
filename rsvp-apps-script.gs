@@ -4,7 +4,7 @@
 
 const HEADERS = ["Received", "Name", "Email", "Coming", "Guests", "Language",
                  "Galápagos trip", "Galápagos people", "Transport to venue", "People to venue", "Transport from venue", "People from venue",
-                 "Guys dinner (Duncan)", "Guys dinner people", "Girls dinner (Ana Paula)", "Girls dinner people"];
+                 "Guys dinner (Duncan)", "Guys dinner people", "Girls dinner (Ana Paula)", "Girls dinner people", "Dietary restrictions"];
 
 function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
@@ -20,6 +20,7 @@ function doPost(e) {
     yn(d.toVenue), n(d.toVenue, d.toVenueCount),
     yn(d.fromVenue), n(d.fromVenue, d.fromVenueCount),
     yn(d.guysDinner), n(d.guysDinner, d.guysDinnerCount),
-    yn(d.girlsDinner), n(d.girlsDinner, d.girlsDinnerCount)]);
+    yn(d.girlsDinner), n(d.girlsDinner, d.girlsDinnerCount),
+    coming ? clean(d.diet) : ""]);
   return ContentService.createTextOutput("ok");
 }

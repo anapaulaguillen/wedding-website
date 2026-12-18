@@ -597,6 +597,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
         <label for="f-guests" data-t="guestsLabel">Number of guests (including you)</label>
         <select id="f-guests" name="guests"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
       </div>
+      <div class="field" id="dietField"><label for="f-diet" data-t="dietLabel">Dietary restrictions (optional)</label><input id="f-diet" name="diet" type="text" maxlength="200" autocomplete="off" data-tp="dietPh" placeholder="e.g. vegetarian, allergies"></div>
       <div id="extraFields" class="extras">
         <div class="field extra">
           <span class="legend" id="lg-galapagos" data-t="qGalapagos"></span>
@@ -753,7 +754,7 @@ const T = {
     qGuysDinner:"On 12 August, should we count you for the guys’ dinner with Duncan at El Guajibamba?", qGirlsDinner:"On 12 August, should we count you for the girls’ dinner with Ana Paula at El Huerto?",
     ynYes:"Yes", ynNo:"No", howMany:"How many people?", needExtras:"Please answer all the Yes / No questions.",
     rsvpKicker:"RSVP", rsvpDeadline:"Please reply by May 14, 2027", formTitle:"Will you be there?", plusOne:"Plus-ones are welcome!",
-    nameLabel:"Your name", emailLabel:"Email", emailHint:"So we can send you the formal invitation.", guestsLabel:"Number of guests (including you)",
+    nameLabel:"Your name", emailLabel:"Email", emailHint:"So we can send you the formal invitation.", guestsLabel:"Number of guests (including you)", dietLabel:"Dietary restrictions (optional)", dietPh:"e.g. vegetarian, gluten-free, allergies",
     yes:"Yes, I'll be there", no:"Sorry, I can't make it", send:"Send reply",
     needName:"Please add your name.", needEmail:"Please add a valid email address.", needChoice:"Please choose yes or no.",
     notSetUp:"Replies aren't set up yet. Please message us your answer.", sending:"Sending…",
@@ -809,7 +810,7 @@ const T = {
     qGuysDinner:"El 12 de agosto, ¿te contamos para la cena de chicos con Duncan en El Guajibamba?", qGirlsDinner:"El 12 de agosto, ¿te contamos para la cena de chicas con Ana Paula en El Huerto?",
     ynYes:"Sí", ynNo:"No", howMany:"¿Cuántas personas?", needExtras:"Por favor, responde todas las preguntas de Sí / No.",
     rsvpKicker:"Confirmación", rsvpDeadline:"Fecha límite para confirmar: 14 de mayo de 2027", formTitle:"¿Nos acompañas?", plusOne:"¡Tu +1 es bienvenido!",
-    nameLabel:"Tu nombre", emailLabel:"Correo electrónico", emailHint:"Para enviarte la invitación formal.", guestsLabel:"Número de invitados (incluyéndote a ti)",
+    nameLabel:"Tu nombre", emailLabel:"Correo electrónico", emailHint:"Para enviarte la invitación formal.", guestsLabel:"Número de invitados (incluyéndote a ti)", dietLabel:"Restricciones alimentarias (opcional)", dietPh:"p. ej. vegetariano, sin gluten, alergias",
     yes:"Sí, ahí estaré", no:"Qué pena, no podré ir", send:"Enviar respuesta",
     needName:"Por favor, escribe tu nombre.", needEmail:"Por favor, escribe un correo válido.", needChoice:"Por favor, escoge sí o no.",
     notSetUp:"Las respuestas aún no están activadas. Mándanos tu respuesta por mensaje.", sending:"Enviando…",
@@ -857,6 +858,7 @@ function applyLang(l){
   $("lg-attend").textContent = longDate();
   $("submitBtn").textContent = t("send");
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("[data-tp]").forEach(el => el.placeholder = t(el.dataset.tp));
   document.querySelectorAll("[data-only]").forEach(el => el.hidden = el.dataset.only !== lang);
   if(lastStatus) setStatus(lastStatus.key, lastStatus.cls);
   renderTrip();
@@ -1092,14 +1094,14 @@ function setStatus(key, cls){ lastStatus = {key, cls}; statusEl.textContent = t(
 const EXTRA = ["galapagos","toVenue","fromVenue","guysDinner","girlsDinner"];
 function syncForm(){
   const no = form.attending.value === "no";
-  $("guestsField").hidden = no; $("extraFields").hidden = no;
+  $("guestsField").hidden = no; $("dietField").hidden = no; $("extraFields").hidden = no;
   EXTRA.forEach(n => $("hm-" + n).hidden = form[n].value !== "yes");
 }
 form.addEventListener("change", syncForm);
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const attending = form.attending.value;
-  const data = { name: form.name.value.trim().slice(0,120), email: form.email.value.trim().slice(0,160), attending, guests: attending === "yes" ? Number(form.guests.value) : 0, lang };
+  const data = { name: form.name.value.trim().slice(0,120), email: form.email.value.trim().slice(0,160), attending, guests: attending === "yes" ? Number(form.guests.value) : 0, diet: attending === "yes" ? form.diet.value.trim().slice(0,200) : "", lang };
   EXTRA.forEach(n => { const v = attending === "yes" ? form[n].value : ""; data[n] = v; data[n + "Count"] = v === "yes" ? Number(form[n + "Count"].value) : 0; });
   if(!data.name){ setStatus("needName","err"); form.name.focus(); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){ setStatus("needEmail","err"); form.email.focus(); return; }
@@ -1110,7 +1112,7 @@ form.addEventListener("submit", async e => {
   try {
     // text/plain avoids a CORS preflight, which Apps Script does not answer
     await fetch(WEDDING.rsvpUrl, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data) });
-    form.reset(); syncForm(); $("guestsField").hidden = false; $("extraFields").hidden = false;
+    form.reset(); syncForm(); $("guestsField").hidden = false; $("dietField").hidden = false; $("extraFields").hidden = false;
     setStatus(data.attending === "yes" ? "thanksYes" : "thanksNo", "ok");
   } catch(err){ setStatus("failed","err"); }
   finally { btn.disabled = false; }
