@@ -131,6 +131,8 @@ body.opened .corner{opacity:1}
 .corner .sway{transform-origin:0 100%;animation:sway 7s ease-in-out infinite alternate}
 .corner.tr .sway,.corner.bl .sway{animation-delay:-3.5s}
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+/* past the first screen nothing drifts or sways */
+body.still .corner .sway{animation-play-state:paused}
 
 .ink path{fill:none;stroke:var(--sage);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .ink .dot{fill:var(--sage);stroke:none}
@@ -1068,6 +1070,7 @@ function loop(){
 }
 function onScroll(){
   target = progress();
+  document.body.classList.toggle("still", scrollY > innerHeight*.3);
   topbar.classList.toggle("solid", track.getBoundingClientRect().bottom < innerHeight*.5);
   if(reduce){ cur = target; render(cur); return; }
   if(!raf) raf = requestAnimationFrame(loop);
