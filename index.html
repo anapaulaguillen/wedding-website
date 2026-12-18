@@ -22,7 +22,7 @@
 :root{
   --paper:#f7f5ef; --paper-2:#efede4; --ink:#262b24; --muted:#636a5c;
   --sage:#8fa27e; --sage-light:#c9d3bd; --sage-tint:#e6ebde; --sage-deep:#5d7150;
-  --forest:#5a6234; --forest-2:#3e4424; --env:#e6d9bd; --env-dark:#cdbd9b;
+  --forest:#5a6234; --forest-2:#3e4424; --env:#f1e8d4; --env-dark:#ddd0b4;
   --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
   --body:"Manrope","Avenir Next","Segoe UI",system-ui,sans-serif;
   --shadow:0 1px 2px rgba(38,43,36,.06),0 18px 40px -18px rgba(38,43,36,.28);
@@ -60,7 +60,7 @@ h1,h2,h3,p{margin:0}
 .env-back::after{content:"";position:absolute;inset:6px 6px 40%;border-radius:2px;background:var(--liner) center/120px repeat,var(--sage-tint)}
 .env-card{inset:4% 5% auto;height:92%;z-index:2;border-radius:2px;box-shadow:0 2px 10px rgba(0,0,0,.12);
   transition:transform 1.3s cubic-bezier(.55,0,.25,1);container-type:inline-size;overflow:hidden}
-.env-front{z-index:3;background:linear-gradient(180deg,#e0d2b3 0%,#d6c6a4 100%);border-radius:0 0 4px 4px;
+.env-front{z-index:3;background:linear-gradient(180deg,#ece2cb 0%,#e5d9be 100%);border-radius:0 0 4px 4px;
   clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%)}
 .env-front::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 49.6%,rgba(0,0,0,.07) 50%,transparent 50.6%),linear-gradient(-115deg,transparent 49.6%,rgba(0,0,0,.07) 50%,transparent 50.6%)}
 .env-flap{z-index:4;height:52%;transform-origin:50% 0;background:var(--env);clip-path:polygon(0 0,100% 0,50% 100%);
@@ -221,6 +221,7 @@ body.opened .corner{opacity:1}
 .route .arrow::after{content:"";position:absolute;top:-5.5px;width:9px;height:9px;border-top:1.5px solid var(--sage-deep);border-right:1.5px solid var(--sage-deep)}
 .route .out .arrow::after{right:0;transform:rotate(45deg)}
 .route .back .arrow::after{left:0;transform:rotate(-135deg)}
+[data-t="venueText"]{white-space:pre-line}
 .info-row h3{font:italic 500 19px/1.25 var(--display);color:var(--sage-deep)}
 .info-row p{font-size:14.5px;line-height:1.55;color:var(--ink);margin-top:2px;max-width:none}
 
@@ -800,7 +801,7 @@ const T = {
     calBtn:"Agregar al calendario", calApple:"Apple / iPhone", calTitle:"Boda de Ana Paula y Duncan",
     days:"días", hours:"horas", countdown:"Cuenta regresiva para la boda",
     venueTitle:"El lugar", mapLink:"Abrir en Google Maps",
-    venueText:"La Hostería Dos Chorreras está aprox. a 30 minutos del centro de Cuenca. El lugar está a 3.435 m de altura, así que hará más frío que en el centro de Cuenca. La ceremonia será al aire libre y, aunque haremos lo posible para que todos estén abrigados y cómodos, te recomendamos traer un abrigo para temperaturas de 0 a 10 °C.", infoTitle:"Detalles del día", transportH:"Transporte", routeFromSub:"Centro de Cuenca", routeToSub:"a ≈ 30 min", routeOut:"Bus de ida", routeBack:"Bus de regreso", transportT:"Los buses recogerán a los invitados en el Hotel Carvallo, en el centro de Cuenca, a las 4:00 PM. Los transfers de regreso saldrán de la Hostería Dos Chorreras a las 11:30 PM y a la 1:00 AM.", attireH:"Vestimenta", attireT:"Formal", venueH:"El lugar",
+    venueText:"Hostería Dos Chorreras\nLa ceremonia será al aire libre y, aunque haremos lo posible para que todos estén abrigados, te recomendamos traer un abrigo.", infoTitle:"Detalles del día", transportH:"Transporte", routeFromSub:"Centro de Cuenca", routeToSub:"a ≈ 30 min", routeOut:"Bus de ida", routeBack:"Bus de regreso", transportT:"Los buses recogerán a los invitados en el Hotel Carvallo, en el centro de Cuenca, a las 4:00 PM. Los transfers de regreso saldrán de la Hostería Dos Chorreras a las 11:30 PM y a la 1:00 AM.", attireH:"Vestimenta", attireT:"Formal", venueH:"El lugar",
     travelTitle:"Planifica tu viaje",
     travelIntro:"Sabemos que muchos vendrán de lejos, así que estamos preparando actividades antes y después de la boda para que el viaje valga la pena.",
     d1Title:"Noche de bienvenida", d1Text:"Una cena seguida de una pequeña fiesta para que todos los invitados se conozcan.",
