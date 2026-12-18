@@ -53,7 +53,7 @@ h1,h2,h3,p{margin:0}
 #opening.gone{opacity:0;visibility:hidden}
 .env-stage{position:relative;display:grid;justify-items:center;gap:30px;transform:translateY(6svh)}
 .env-holder{--w:min(330px,68vw,calc(54svh * .72));position:relative;width:var(--w);aspect-ratio:.72}
-@media (min-width:900px){.env-holder{--w:min(470px,calc(68svh * .72))} .seal{width:clamp(70px,24%,108px)}}
+@media (min-width:900px){.env-holder{--w:min(580px,calc(80svh * .72))} .env-stage{gap:20px;transform:translateY(2svh)} .seal{width:clamp(76px,24%,120px)}}
 .envelope{position:absolute;inset:0;cursor:pointer;
   filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
 .envelope > *{position:absolute;inset:0}
@@ -411,6 +411,10 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 @media (prefers-reduced-motion:reduce){
   .corner .sway,.scroll-hint svg,.open-hint{animation:none}
   .reveal{transition:none;opacity:1;transform:none}
+}
+/* desktop: the bigger envelope pulls the card out less, so it stays on screen */
+@media (min-width:900px){
+  #opening.pulled .env-card{transform:translateY(-46%)} #opening.pulled .envelope{transform:translateY(36%)} #opening.lift .env-card{transform:translateY(-46%) scale(1.06)}
 }
 </style>
 </head>
