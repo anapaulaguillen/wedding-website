@@ -151,6 +151,7 @@ body.opened .corner{opacity:1}
 .names{font:500 clamp(46px,11vw,112px)/1 var(--display);letter-spacing:var(--ls,.06em);text-transform:uppercase;color:var(--ink);display:grid;justify-items:center;gap:.06em;padding-left:var(--ls,.06em)}
 .names .amp{font-style:italic;font-weight:400;text-transform:none;font-size:.62em;color:var(--sage-deep);letter-spacing:0;padding:0}
 .invited{font:italic 400 clamp(20px,2.8vw,30px)/1.3 var(--display);color:var(--ink);text-wrap:balance}
+.invited.after{margin-top:clamp(18px,3vh,32px)}
 .couple{display:grid;justify-items:center;gap:clamp(6px,1.4vh,14px);margin:0}
 .couple .person{display:grid;justify-items:center;gap:clamp(6px,1.2vh,12px)}
 .couple .first{font:500 clamp(42px,8.6vw,92px)/1 var(--display);letter-spacing:.06em;padding-left:.06em;text-transform:uppercase;color:var(--ink)}
@@ -451,12 +452,13 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
     <!-- 1 · Invitation and full names -->
     <section class="scene" data-a="0" data-b=".25" id="top">
       <div class="inner">
-        <p class="invited" data-t="invited">You are invited to the wedding of</p>
+        <p class="invited" data-t="invited" data-only="en">You are invited to the wedding of</p>
         <h1 class="couple">
           <span class="person"><span class="first">Duncan</span><span class="rest">Alexander Wylie Miller</span></span>
           <span class="amp">&amp;</span>
           <span class="person"><span class="first">Ana Paula</span><span class="rest">Guillen Merchan</span></span>
         </h1>
+        <p class="invited after" data-t="invitedAfter" data-only="es" hidden>Te invitan a su boda</p>
       </div>
     </section>
 
@@ -703,7 +705,7 @@ const $ = id => document.getElementById(id);
 /* ---------- Words, in English and Spanish ---------- */
 const T = {
   en: {
-    locale:"en-US", tagline:"You are invited", invited:"You are invited to the wedding of", openHint:"Tap to open", openLabel:"Open the invitation", chooseLang:"Choose language", scroll:"Scroll", navRsvp:"RSVP",
+    locale:"en-US", tagline:"You are invited", invited:"You are invited to the wedding of", invitedAfter:"", openHint:"Tap to open", openLabel:"Open the invitation", chooseLang:"Choose language", scroll:"Scroll", navRsvp:"RSVP",
     lede:"We are getting married, and we want you there!", usKicker:"With love", dayKicker:"The wedding day", s1:"Outbound Transfer", s1t:"From downtown Cuenca to the Hostería", s2:"Ceremony", s2t:"At Hostería Dos Chorreras", s3:"Reception", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Return Transfer 1", s4t:"From the Hostería to downtown Cuenca", s5:"Return Transfer 2", s5t:"From the Hostería to downtown Cuenca",
     intro:"The formal invitation will follow soon; for now, just let us know if you think you can make it.",
     calBtn:"Add to calendar", calApple:"Apple / iPhone", calTitle:"Ana Paula & Duncan’s wedding",
@@ -759,7 +761,7 @@ const T = {
     failed:"We couldn't save your reply. Please try again, or message us directly."
   },
   es: {
-    locale:"es-EC", tagline:"Te invitamos", invited:"Te invitamos a la boda de", openHint:"Toca para abrir", openLabel:"Abrir la invitación", chooseLang:"Elige el idioma", scroll:"Desliza", navRsvp:"Confirmar",
+    locale:"es-EC", tagline:"Te invitamos", invited:"Te invitamos a la boda de", invitedAfter:"Te invitan a su boda", openHint:"Toca para abrir", openLabel:"Abrir la invitación", chooseLang:"Elige el idioma", scroll:"Desliza", navRsvp:"Confirmar",
     lede:"¡Nos casamos y queremos que estés ahí!", usKicker:"Con cariño", dayKicker:"El día de la boda", s1:"Transfer de Ida", s1t:"Desde el Centro de Cuenca hasta la Hostería", s2:"Ceremonia", s2t:"En la Hostería Dos Chorreras", s3:"Recepción", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Transfer de Regreso 1", s4t:"Desde la Hostería hasta el Centro de Cuenca", s5:"Transfer de Regreso 2", s5t:"Desde la Hostería hasta el Centro de Cuenca",
     intro:"Pronto te enviaremos la invitación formal; por ahora, solo cuéntanos si crees que podrás acompañarnos.",
     calBtn:"Agregar al calendario", calApple:"Apple / iPhone", calTitle:"Boda de Ana Paula y Duncan",
