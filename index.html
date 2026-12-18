@@ -129,7 +129,7 @@ body.opened .corner{opacity:1}
 .corner.bl{left:-1%;bottom:-1%;--sx:1;--sy:1}
 .corner.br{right:-1%;bottom:-1%;--sx:-1;--sy:1}
 .corner svg{width:100%;height:auto;display:block;transform:scale(var(--sx),var(--sy));transform-origin:50% 50%}
-.corner .sway{transform-origin:0 100%;animation:sway 7s ease-in-out infinite alternate}
+.corner .sway{transform-origin:0 100%}   /* swaying turned off; to bring it back add: animation:sway 7s ease-in-out infinite alternate */
 .corner.tr .sway,.corner.bl .sway{animation-delay:-3.5s}
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 /* past the first screen nothing drifts or sways */
@@ -1058,8 +1058,7 @@ function render(p){
   // the dandelion lifts away and fades as the story moves on
   const bo = .55*(1 - ss(.36,.56,p));
   bloom.style.opacity = bo.toFixed(3);
-  bloom.style.transform = `translate(-50%,calc(-50% - ${(p*120).toFixed(1)}px)) scale(${(1 + p*.35).toFixed(3)})`;
-  corners.forEach((c,i) => c.style.transform = `translate(${((i%2?1:-1)*p*24).toFixed(1)}px,${((i<2?-1:1)*p*24).toFixed(1)}px)`);
+  // the dandelion and corner drawings stay still (they used to lift and drift with the scroll)
   const idx = Math.min(3, Math.floor(p*4 + .02));
   dots.forEach((d,i) => d.classList.toggle("on", i === idx));
   $("scrollHint").style.opacity = opened ? (1 - ss(.9,.98,p)).toFixed(2) : 0;
