@@ -623,6 +623,26 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
             <label class="howmany" id="hm-fromVenue" hidden><span data-t="howMany">How many people?</span><select name="fromVenueCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
           </div>
         </div>
+        <div class="field extra">
+          <span class="legend" id="lg-guysDinner" data-t="qGuysDinner"></span>
+          <div class="yn">
+            <div class="choice" role="radiogroup" aria-labelledby="lg-guysDinner">
+              <label><input type="radio" name="guysDinner" value="yes"> <span data-t="ynYes">Yes</span></label>
+              <label><input type="radio" name="guysDinner" value="no"> <span data-t="ynNo">No</span></label>
+            </div>
+            <label class="howmany" id="hm-guysDinner" hidden><span data-t="howMany">How many people?</span><select name="guysDinnerCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          </div>
+        </div>
+        <div class="field extra">
+          <span class="legend" id="lg-girlsDinner" data-t="qGirlsDinner"></span>
+          <div class="yn">
+            <div class="choice" role="radiogroup" aria-labelledby="lg-girlsDinner">
+              <label><input type="radio" name="girlsDinner" value="yes"> <span data-t="ynYes">Yes</span></label>
+              <label><input type="radio" name="girlsDinner" value="no"> <span data-t="ynNo">No</span></label>
+            </div>
+            <label class="howmany" id="hm-girlsDinner" hidden><span data-t="howMany">How many people?</span><select name="girlsDinnerCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          </div>
+        </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
         <button class="btn" type="submit" id="submitBtn">Send reply</button>
@@ -724,8 +744,9 @@ const T = {
     giftsIntro:"Celebrating our big day with you means the world to us, and your presence is truly gift enough. For those who have asked about giving a gift, we warmly welcome contributions through any of the following options:",
     giftBankH:"Bank transfer (Ecuador)", giftBank:"Bank", giftAccount:"Savings account", giftHolder:"Account holder", giftSendTo:"Send to",
     giftVenueH:"At the venue", giftVenueT:"There will be a place for envelopes at the venue.", copy:"Copy", copied:"Copied",
-    qGalapagos:"Would you like to be included in the trip to the Galápagos?", qToVenue:"Will you need transportation to the venue?", qFromVenue:"Will you need transportation from the venue?",
-    ynYes:"Yes", ynNo:"No", howMany:"How many people?", needExtras:"Please answer the Galápagos and transportation questions.",
+    qGalapagos:"Would you like to be included in the trip to the Galápagos?", qToVenue:"On the wedding day, will you need transportation from Hotel Carvallo (downtown Cuenca) to Hostería Dos Chorreras?", qFromVenue:"After the reception, will you need transportation back from Hostería Dos Chorreras to Hotel Carvallo?",
+    qGuysDinner:"On 12 August, should we count you for the guys’ dinner with Duncan at El Guajibamba?", qGirlsDinner:"On 12 August, should we count you for the girls’ dinner with Ana Paula at El Huerto?",
+    ynYes:"Yes", ynNo:"No", howMany:"How many people?", needExtras:"Please answer all the Yes / No questions.",
     rsvpKicker:"RSVP", formTitle:"Will you be there?", plusOne:"Plus-ones are welcome!",
     nameLabel:"Your name", emailLabel:"Email", emailHint:"So we can send you the formal invitation.", guestsLabel:"Number of guests (including you)",
     yes:"Yes, I'll be there", no:"Sorry, I can't make it", send:"Send reply",
@@ -779,8 +800,9 @@ const T = {
     giftsIntro:"Celebrar nuestro gran día contigo significa muchísimo para nosotros, y tu presencia es el mejor regalo. Para quienes nos han preguntado por un regalo, recibimos con mucho cariño contribuciones a través de cualquiera de estas opciones:",
     giftBankH:"Transferencia bancaria (Ecuador)", giftBank:"Banco", giftAccount:"Cuenta de ahorros", giftHolder:"Titular", giftSendTo:"Enviar a",
     giftVenueH:"En la recepción", giftVenueT:"Tendremos un espacio para sobres en el lugar del evento.", copy:"Copiar", copied:"Copiado",
-    qGalapagos:"¿Te gustaría unirte al viaje a Galápagos?", qToVenue:"¿Necesitarás transporte hacia el lugar del evento?", qFromVenue:"¿Necesitarás transporte de regreso desde el lugar del evento?",
-    ynYes:"Sí", ynNo:"No", howMany:"¿Cuántas personas?", needExtras:"Por favor, responde las preguntas sobre Galápagos y transporte.",
+    qGalapagos:"¿Te gustaría unirte al viaje a Galápagos?", qToVenue:"El día de la boda, ¿necesitarás transporte desde el Hotel Carvallo (centro de Cuenca) hacia la Hostería Dos Chorreras?", qFromVenue:"Después de la recepción, ¿necesitarás transporte de regreso desde la Hostería Dos Chorreras hacia el Hotel Carvallo?",
+    qGuysDinner:"El 12 de agosto, ¿te contamos para la cena de chicos con Duncan en El Guajibamba?", qGirlsDinner:"El 12 de agosto, ¿te contamos para la cena de chicas con Ana Paula en El Huerto?",
+    ynYes:"Sí", ynNo:"No", howMany:"¿Cuántas personas?", needExtras:"Por favor, responde todas las preguntas de Sí / No.",
     rsvpKicker:"Confirmación", formTitle:"¿Nos acompañas?", plusOne:"¡Tu +1 es bienvenido!",
     nameLabel:"Tu nombre", emailLabel:"Correo electrónico", emailHint:"Para enviarte la invitación formal.", guestsLabel:"Número de invitados (incluyéndote a ti)",
     yes:"Sí, ahí estaré", no:"Qué pena, no podré ir", send:"Enviar respuesta",
@@ -1062,7 +1084,7 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", asyn
 /* ---------- Reply form (replies go to a Google Sheet through Apps Script; see README.md) ---------- */
 const form = $("rsvpForm"), statusEl = $("status");
 function setStatus(key, cls){ lastStatus = {key, cls}; statusEl.textContent = t(key); statusEl.className = "status " + (cls||""); }
-const EXTRA = ["galapagos","toVenue","fromVenue"];
+const EXTRA = ["galapagos","toVenue","fromVenue","guysDinner","girlsDinner"];
 function syncForm(){
   const no = form.attending.value === "no";
   $("guestsField").hidden = no; $("extraFields").hidden = no;

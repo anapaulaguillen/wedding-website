@@ -3,7 +3,8 @@
 // Each reply from the invitation site is added as a new row.
 
 const HEADERS = ["Received", "Name", "Email", "Coming", "Guests", "Language",
-                 "Galápagos trip", "Galápagos people", "Transport to venue", "People to venue", "Transport from venue", "People from venue"];
+                 "Galápagos trip", "Galápagos people", "Transport to venue", "People to venue", "Transport from venue", "People from venue",
+                 "Guys dinner (Duncan)", "Guys dinner people", "Girls dinner (Ana Paula)", "Girls dinner people"];
 
 function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
@@ -17,6 +18,8 @@ function doPost(e) {
   sheet.appendRow([new Date(), clean(d.name), clean(d.email), coming ? "Yes" : "No", guests, d.lang === "es" ? "Español" : "English",
     yn(d.galapagos), n(d.galapagos, d.galapagosCount),
     yn(d.toVenue), n(d.toVenue, d.toVenueCount),
-    yn(d.fromVenue), n(d.fromVenue, d.fromVenueCount)]);
+    yn(d.fromVenue), n(d.fromVenue, d.fromVenueCount),
+    yn(d.guysDinner), n(d.guysDinner, d.guysDinnerCount),
+    yn(d.girlsDinner), n(d.girlsDinner, d.girlsDinnerCount)]);
   return ContentService.createTextOutput("ok");
 }
