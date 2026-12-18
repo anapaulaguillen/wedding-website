@@ -312,6 +312,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 
 /* ---------- Gifts ---------- */
 .gifts-intro{max-width:60ch;font-size:16.5px}
+.gift-note{max-width:56ch;font:italic 400 clamp(20px,2.4vw,26px)/1.45 var(--display);color:var(--ink);text-align:center}
 .gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(100%,780px);text-align:left}
 .gift{border:1px solid var(--sage-light);border-radius:2px;padding:26px 24px;display:grid;gap:12px;align-content:start;background:rgba(255,255,255,.55)}
 .gift > svg{width:30px;height:30px;fill:none;stroke:var(--sage-deep);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
@@ -631,23 +632,24 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
   <section class="block sage-band" id="gifts">
     <div class="wrap" style="display:grid;gap:30px;justify-items:center">
       <h2 class="h2 reveal" data-t="giftsTitle">Gifts</h2>
-      <div class="gifts">
+      <!-- English: a short note only -->
+      <p class="gift-note reveal" data-only="en">The most important thing is having you to celebrate with us. For those who wish to give a gift, we would be grateful for a monetary contribution toward our future together.</p>
+      <!-- Spanish: the Ecuador account and envelopes at the venue -->
+      <div class="gifts" data-only="es">
         <div class="gift reveal">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12l12-7 12 7zM6 12v11M11 12v11M16 12v11M21 12v11M26 12v11M3 26h26"/></svg>
-          <h3 data-t="giftBankH">Bank transfer (Ecuador)</h3>
+          <h3>Transferencia bancaria (Ecuador)</h3>
           <dl>
-            <dt data-t="giftBank">Bank</dt><dd>Banco Pichincha</dd>
-            <dt data-t="giftAccount">Savings account</dt><dd><span>2200435454</span><button type="button" class="copy" data-copy="2200435454" data-t="copy">Copy</button></dd>
-            <dt data-t="giftHolder">Account holder</dt><dd>Ana Paula Guillen</dd>
+            <dt>Banco</dt><dd>Banco Pichincha</dd>
+            <dt>Cuenta de ahorros</dt><dd><span>2200435454</span><button type="button" class="copy" data-copy="2200435454" data-t="copy">Copiar</button></dd>
+            <dt>Titular</dt><dd>Ana Paula Guillen</dd>
             <dt>C.I.</dt><dd>0105753271</dd>
           </dl>
         </div>
         <div class="gift reveal" style="--delay:.12s">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24v16H4zM4 9l12 9 12-9"/></svg>
-          <h3>Interac e-Transfer (Canada)</h3>
-          <dl>
-            <dt data-t="giftSendTo">Send to</dt><dd><span>anapaulag7@hotmail.com</span><button type="button" class="copy" data-copy="anapaulag7@hotmail.com" data-t="copy">Copy</button></dd>
-          </dl>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22v5H5zM7 18h18v10H7zM16 13v15M16 13c-2-5-8-6-8-2s6 2 8 2c2 0 8 2 8-2s-6-3-8 2"/></svg>
+          <h3>En la recepción</h3>
+          <p>Tendremos un espacio para sobres en el lugar del evento.</p>
         </div>
       </div>
     </div>
@@ -826,6 +828,7 @@ function applyLang(l){
   $("lg-attend").textContent = longDate();
   $("submitBtn").textContent = t("send");
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("[data-only]").forEach(el => el.hidden = el.dataset.only !== lang);
   if(lastStatus) setStatus(lastStatus.key, lastStatus.cls);
   renderTrip();
   tick();
