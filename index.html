@@ -208,6 +208,19 @@ body.opened .corner{opacity:1}
 .info-row svg{width:28px;height:28px;margin-top:2px;fill:none;stroke:var(--sage-deep);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .venue-link{font-weight:800;color:var(--sage-deep);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .venue-link:hover{color:var(--ink)}
+.route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:10px;margin-top:10px;text-align:center}
+.route .stop{display:grid;justify-items:center;gap:3px}
+.route .stop b{font:500 15px/1.2 var(--display);color:var(--ink)}
+.route .stop small{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.route .pin{width:12px;height:12px;border-radius:50%;border:2px solid var(--sage-deep);background:var(--paper);margin-bottom:2px}
+.route .legs{display:grid;gap:12px}
+.route .leg{display:grid;justify-items:center;gap:3px}
+.route .leg b{font:600 13.5px/1.2 var(--body);color:var(--sage-deep);font-variant-numeric:lining-nums;white-space:nowrap}
+.route .leg small{font:700 10px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.route .arrow{position:relative;display:block;width:100%;height:0;border-top:1.5px dashed var(--sage)}
+.route .arrow::after{content:"";position:absolute;top:-5.5px;width:9px;height:9px;border-top:1.5px solid var(--sage-deep);border-right:1.5px solid var(--sage-deep)}
+.route .out .arrow::after{right:0;transform:rotate(45deg)}
+.route .back .arrow::after{left:0;transform:rotate(-135deg)}
 .info-row h3{font:italic 500 19px/1.25 var(--display);color:var(--sage-deep)}
 .info-row p{font-size:14.5px;line-height:1.55;color:var(--ink);margin-top:2px;max-width:none}
 
@@ -514,16 +527,23 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
           <h2 class="h2" data-t="infoTitle">Details for the day</h2>
           <div class="info">
             <div class="info-row">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 21V11a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3l2 6v4H4zM4 14h24M9 8v6M16 8v6M23 8v6"/><circle cx="9" cy="22" r="2.5"/><circle cx="23" cy="22" r="2.5"/></svg>
-              <div><h3 data-t="transportH">Transportation</h3><p data-t="transportT">Buses will pick guests up from Hotel Carvallo, downtown Cuenca, at 4:00 PM. Return transfers will leave Hostería Dos Chorreras at 11:30 PM and 1:00 AM.</p></div>
-            </div>
-            <div class="info-row">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4l4 5 4-5M12 4L8 7l-3 21h22L24 7l-4-3M16 9v19M16 13l-3-2M16 13l3-2"/></svg>
-              <div><h3 data-t="attireH">Attire</h3><p data-t="attireT">Wedding formal</p></div>
-            </div>
-            <div class="info-row">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26l9-14 5 7 4-5 8 12zM12 12l2.5 4M21 14l2 3"/><path d="M24 4v6M21 7h6M22 5l4 4M26 5l-4 4"/></svg>
               <div><h3 data-t="venueH">The venue</h3><p data-t="venueText">Hostería Dos Chorreras is about 30 minutes from Cuenca, up in the mountains at 3,435 m (11,270 ft), so it's colder than the city. The ceremony will be outdoors, and although we'll do our best to keep everyone warm and cozy, we recommend bringing a coat for 0–10 °C.</p></div>
+            </div>
+            <div class="info-row">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 21V11a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3l2 6v4H4zM4 14h24M9 8v6M16 8v6M23 8v6"/><circle cx="9" cy="22" r="2.5"/><circle cx="23" cy="22" r="2.5"/></svg>
+              <div><h3 data-t="transportH">Transportation</h3><div class="route" role="img" data-ta-label="transportT" aria-label="Buses will pick guests up from Hotel Carvallo, downtown Cuenca, at 4:00 PM. Return transfers will leave Hostería Dos Chorreras at 11:30 PM and 1:00 AM.">
+                <div class="stop"><span class="pin"></span><b>Hotel Carvallo</b><small data-t="routeFromSub">Downtown Cuenca</small></div>
+                <div class="legs">
+                  <div class="leg out"><small data-t="routeOut">Bus there</small><span class="arrow"></span><b>4:00 PM</b></div>
+                  <div class="leg back"><b>11:30 PM · 1:00 AM</b><span class="arrow"></span><small data-t="routeBack">Bus back</small></div>
+                </div>
+                <div class="stop"><span class="pin"></span><b>Hostería Dos Chorreras</b><small data-t="routeToSub">≈ 30 min</small></div>
+              </div></div>
+            </div>
+            <div class="info-row" data-only="en">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4l4 5 4-5M12 4L8 7l-3 21h22L24 7l-4-3M16 9v19M16 13l-3-2M16 13l3-2"/></svg>
+              <div><h3 data-t="attireH">Attire</h3><p data-t="attireT">Wedding formal</p></div>
             </div>
           </div>
         </div>
@@ -724,7 +744,7 @@ const T = {
     calBtn:"Add to calendar", calApple:"Apple / iPhone", calTitle:"Ana Paula & Duncan’s wedding",
     days:"days", hours:"hours", countdown:"Countdown to the wedding",
     venueTitle:"The venue", mapLink:"Open in Google Maps",
-    venueText:"Hostería Dos Chorreras is approx. 30 minutes from downtown Cuenca. The venue is at 3,435 m (11,270 ft) elevation. The weather will be cooler than downtown Cuenca. The ceremony will be outdoors, and although we'll do our best to keep everyone warm and cozy, we recommend bringing a coat for 0–10 °C.", infoTitle:"Details for the day", transportH:"Transportation", transportT:"Buses will pick guests up from Hotel Carvallo, downtown Cuenca, at 4:00 PM. Return transfers will leave Hostería Dos Chorreras at 11:30 PM and 1:00 AM.", attireH:"Attire", attireT:"Wedding formal", venueH:"The venue",
+    venueText:"Hostería Dos Chorreras is approx. 30 minutes from downtown Cuenca. The venue is at 3,435 m (11,270 ft) elevation. The weather will be cooler than downtown Cuenca. The ceremony will be outdoors, and although we'll do our best to keep everyone warm and cozy, we recommend bringing a coat for 0–10 °C.", infoTitle:"Details for the day", transportH:"Transportation", routeFromSub:"Downtown Cuenca", routeToSub:"≈ 30 min away", routeOut:"Bus there", routeBack:"Bus back", transportT:"Buses will pick guests up from Hotel Carvallo, downtown Cuenca, at 4:00 PM. Return transfers will leave Hostería Dos Chorreras at 11:30 PM and 1:00 AM.", attireH:"Attire", attireT:"Wedding formal", venueH:"The venue",
     travelTitle:"Plan your trip",
     travelIntro:"Many of you will be travelling a long way, so we're planning activities before and after the wedding to make the trip worth it.",
     d1Title:"Welcome get-together", d1Text:"Dinner and a little party so everyone can mix and get to know each other.",
@@ -780,7 +800,7 @@ const T = {
     calBtn:"Agregar al calendario", calApple:"Apple / iPhone", calTitle:"Boda de Ana Paula y Duncan",
     days:"días", hours:"horas", countdown:"Cuenta regresiva para la boda",
     venueTitle:"El lugar", mapLink:"Abrir en Google Maps",
-    venueText:"La Hostería Dos Chorreras está aprox. a 30 minutos del centro de Cuenca. El lugar está a 3.435 m de altura, así que hará más frío que en el centro de Cuenca. La ceremonia será al aire libre y, aunque haremos lo posible para que todos estén abrigados y cómodos, te recomendamos traer un abrigo para temperaturas de 0 a 10 °C.", infoTitle:"Detalles del día", transportH:"Transporte", transportT:"Los buses recogerán a los invitados en el Hotel Carvallo, en el centro de Cuenca, a las 4:00 PM. Los transfers de regreso saldrán de la Hostería Dos Chorreras a las 11:30 PM y a la 1:00 AM.", attireH:"Vestimenta", attireT:"Formal", venueH:"El lugar",
+    venueText:"La Hostería Dos Chorreras está aprox. a 30 minutos del centro de Cuenca. El lugar está a 3.435 m de altura, así que hará más frío que en el centro de Cuenca. La ceremonia será al aire libre y, aunque haremos lo posible para que todos estén abrigados y cómodos, te recomendamos traer un abrigo para temperaturas de 0 a 10 °C.", infoTitle:"Detalles del día", transportH:"Transporte", routeFromSub:"Centro de Cuenca", routeToSub:"a ≈ 30 min", routeOut:"Bus de ida", routeBack:"Bus de regreso", transportT:"Los buses recogerán a los invitados en el Hotel Carvallo, en el centro de Cuenca, a las 4:00 PM. Los transfers de regreso saldrán de la Hostería Dos Chorreras a las 11:30 PM y a la 1:00 AM.", attireH:"Vestimenta", attireT:"Formal", venueH:"El lugar",
     travelTitle:"Planifica tu viaje",
     travelIntro:"Sabemos que muchos vendrán de lejos, así que estamos preparando actividades antes y después de la boda para que el viaje valga la pena.",
     d1Title:"Noche de bienvenida", d1Text:"Una cena seguida de una pequeña fiesta para que todos los invitados se conozcan.",
@@ -861,6 +881,7 @@ function applyLang(l){
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-ta]").forEach(el => el.alt = t(el.dataset.ta));
   $("seal")?.setAttribute("aria-label", t("openLabel"));
+  document.querySelector(".route")?.setAttribute("aria-label", t("transportT"));
   document.querySelectorAll("[data-day]").forEach(el => {
     const d = new Date(el.dataset.day + "T12:00:00-05:00"), o = {timeZone:"America/Guayaquil"};
     const f = x => d.toLocaleDateString(t("locale"),{...o,...x}).replace(".","");
