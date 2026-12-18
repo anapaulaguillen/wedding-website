@@ -732,6 +732,7 @@ const WEDDING = {
   name1: "Ana Paula", name2: "Duncan",
   date: "2027-08-14T17:00:00-05:00",   // 5 PM in Cuenca
   venue: "Hostería Dos Chorreras", city: "Cuenca • Azuay • Ecuador",
+  floatingSeeds: false,   // set to true to bring back the dandelion seeds drifting over the first screen
   rsvpUrl: "https://script.google.com/macros/s/AKfycbxzbG8pOSXZhz-IltAiZ0LaVsozHM7Yiq6v5Nny20QqecP4mcalxsECl6dfPYepGLZY/exec"   // Google Apps Script web app that saves replies to the sheet
 };
 document.querySelectorAll("[data-k]").forEach(el => el.textContent = WEDDING[el.dataset.k]);
@@ -1088,7 +1089,7 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 /* ---------- Dandelion seeds drifting across the page ---------- */
 (function(){
   const cv = $("seeds"), cx = cv.getContext("2d");
-  if(reduce){ cv.remove(); return; }
+  if(reduce || !WEDDING.floatingSeeds){ cv.remove(); return; }
   let w, h, dpr, ps = [];
   function size(){
     dpr = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight;
