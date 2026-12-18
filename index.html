@@ -422,6 +422,19 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 #s-venue .panel{max-width:720px}
 @media (max-width:760px){.panel{padding:18px 14px;box-shadow:0 0 0 6px rgba(247,245,239,.55)} .names-text.panel{margin-top:10px}
   .route{gap:6px} .route .leg b{font-size:12px;white-space:normal} .route .stop b{font-size:14px}}
+.bar-left{display:flex;align-items:center;gap:14px}
+.menu-btn{display:flex;align-items:center;gap:9px;background:none;border:0;padding:8px 4px;cursor:pointer;color:var(--ink);font:700 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase}
+.burger{display:grid;gap:4px;width:22px}
+.burger i{display:block;height:1.6px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s}
+body.menu-open .burger i:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+body.menu-open .burger i:nth-child(2){opacity:0}
+body.menu-open .burger i:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+.menu{position:fixed;z-index:29;top:calc(64px + env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));display:grid;min-width:250px;padding:10px 0;
+  background:var(--paper);border:1px solid var(--sage-light);border-radius:2px;box-shadow:var(--shadow)}
+.menu[hidden]{display:none}
+.menu a{padding:11px 24px;font:italic 400 20px/1.2 var(--display);color:var(--ink);text-decoration:none}
+.menu a:hover,.menu a:focus-visible{background:var(--sage-tint);color:var(--sage-deep)}
+@media (max-width:760px){.menu-word{display:none} .bar-left{gap:8px} .menu{left:10px;right:10px;top:calc(70px + env(safe-area-inset-top,0px))}}
 </style>
 </head>
 <body class="locked paper">
@@ -463,7 +476,20 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 </div>
 
 <header class="topbar" id="topbar">
-  <a class="brand" href="#top" id="brand">A<i>&amp;</i>D</a>
+  <div class="bar-left">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-word" data-t="menuLabel">Menu</span></button>
+    <a class="brand" href="#top" id="brand">A<i>&amp;</i>D</a>
+  </div>
+  <nav class="menu" id="menu" hidden>
+    <a href="#top" data-go="0" data-t="m1">Home</a>
+    <a href="#top" data-go="1" data-t="m2">Ana Paula &amp; Duncan</a>
+    <a href="#top" data-go="2" data-t="m3">The wedding day</a>
+    <a href="#top" data-go="3" data-t="m4">Details for the day</a>
+    <a href="#trip" data-t="m5">Plan your trip</a>
+    <a href="#contact" data-t="m6">Get in touch</a>
+    <a href="#rsvp" data-t="m7">RSVP</a>
+    <a href="#gifts" data-t="m8">Gifts</a>
+  </nav>
   <div class="bar-right">
     <div class="lang-wrap">
     <span class="lang-label" id="langLabel" data-t="chooseLang">Choose language</span>
@@ -753,7 +779,7 @@ const $ = id => document.getElementById(id);
 /* ---------- Words, in English and Spanish ---------- */
 const T = {
   en: {
-    locale:"en-US", tagline:"You are invited", invited:"You are invited to the wedding of", invitedAfter:"", openHint:"Tap to open", openLabel:"Open the invitation", chooseLang:"Choose language", scroll:"Scroll", navRsvp:"RSVP",
+    locale:"en-US", tagline:"You are invited", invited:"You are invited to the wedding of", invitedAfter:"", openHint:"Tap to open", openLabel:"Open the invitation", chooseLang:"Choose language", scroll:"Scroll", navRsvp:"RSVP", menuLabel:"Menu", m1:"Home", m2:"Ana Paula & Duncan", m3:"The wedding day", m4:"Details for the day", m5:"Plan your trip", m6:"Get in touch", m7:"RSVP", m8:"Gifts",
     lede:"We are getting married, and we want you there!", usKicker:"With love", dayKicker:"The wedding day", s1:"Outbound Transfer", s1t:"From downtown Cuenca to the Hostería", s2:"Ceremony", s2t:"At Hostería Dos Chorreras", s3:"Reception", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Return Transfer 1", s4t:"From the Hostería to downtown Cuenca", s5:"Return Transfer 2", s5t:"From the Hostería to downtown Cuenca",
     intro:"The formal invitation will follow soon; for now, just let us know if you think you can make it.",
     calBtn:"Add to calendar", calApple:"Apple / iPhone", calTitle:"Ana Paula & Duncan’s wedding",
@@ -809,7 +835,7 @@ const T = {
     failed:"We couldn't save your reply. Please try again, or message us directly."
   },
   es: {
-    locale:"es-EC", tagline:"Te invitamos", invited:"Te invitamos a la boda de", invitedAfter:"Te invitan a su boda", openHint:"Toca para abrir", openLabel:"Abrir la invitación", chooseLang:"Elige el idioma", scroll:"Desliza", navRsvp:"Confirmar",
+    locale:"es-EC", tagline:"Te invitamos", invited:"Te invitamos a la boda de", invitedAfter:"Te invitan a su boda", openHint:"Toca para abrir", openLabel:"Abrir la invitación", chooseLang:"Elige el idioma", scroll:"Desliza", navRsvp:"Confirmar", menuLabel:"Menú", m1:"Inicio", m2:"Ana Paula & Duncan", m3:"El día de la boda", m4:"Detalles del día", m5:"Planifica tu viaje", m6:"Contacto", m7:"Confirmar asistencia", m8:"Regalos",
     lede:"¡Nos casamos y queremos que estés ahí!", usKicker:"Con cariño", dayKicker:"El día de la boda", s1:"Transfer de Ida", s1t:"Desde el Centro de Cuenca hasta la Hostería", s2:"Ceremonia", s2t:"En la Hostería Dos Chorreras", s3:"Recepción", s3t:"Salón Quinoas, Hostería Dos Chorreras", s4:"Transfer de Regreso 1", s4t:"Desde la Hostería hasta el Centro de Cuenca", s5:"Transfer de Regreso 2", s5t:"Desde la Hostería hasta el Centro de Cuenca",
     intro:"Pronto te enviaremos la invitación formal; por ahora, solo cuéntanos si crees que podrás acompañarnos.",
     calBtn:"Agregar al calendario", calApple:"Apple / iPhone", calTitle:"Boda de Ana Paula y Duncan",
@@ -1089,6 +1115,21 @@ function onScroll(){
 addEventListener("scroll", onScroll, {passive:true});
 addEventListener("resize", onScroll);
 $("brand").addEventListener("click", e => { e.preventDefault(); scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}); });
+/* ---------- Section menu ---------- */
+const menu = $("menu"), menuBtn = $("menuBtn");
+function setMenu(open){ menu.hidden = !open; menuBtn.setAttribute("aria-expanded", open); document.body.classList.toggle("menu-open", open); }
+menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+addEventListener("keydown", e => { if(e.key === "Escape") setMenu(false); });
+document.addEventListener("click", e => { if(!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); setMenu(false);
+  const behavior = reduce ? "auto" : "smooth";
+  if(a.dataset.go !== undefined){
+    // the first four sections share one sticky stage: jump to the scroll point where that scene is fully shown
+    const k = +a.dataset.go, at = [0, .37, .62, .9][k];
+    scrollTo({top: track.offsetTop + at*(track.offsetHeight - innerHeight), behavior});
+  } else $(a.getAttribute("href").slice(1)).scrollIntoView({behavior});
+}));
 document.querySelector('.pill[href="#rsvp"]').addEventListener("click", e => { e.preventDefault(); $("rsvp").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); });
 
 // sections after the story fade up as they come into view
