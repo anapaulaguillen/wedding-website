@@ -112,6 +112,10 @@ body.opened .topbar{opacity:1;pointer-events:auto}
 .lang button:hover{color:var(--ink)}
 .pill{font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:10px 14px;border-radius:999px;background:transparent;transition:background-color .2s,color .2s}
 .pill:hover{background:var(--ink);color:var(--paper)}
+.pill[href="#rsvp"]{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff;font-weight:800;font-size:12.5px;padding:12px 20px;box-shadow:0 4px 14px rgba(93,113,80,.35)}
+.pill[href="#rsvp"]:hover{background:var(--ink);border-color:var(--ink)}
+#submitBtn{background:var(--sage-deep);border-color:var(--sage-deep);font-weight:800;font-size:13px;padding:17px 30px}
+#submitBtn:hover{background:var(--ink);border-color:var(--ink)}
 
 /* ---------- Scroll story: one sticky stage, scenes cross-fade as you scroll ---------- */
 #track{position:relative;height:500svh}
@@ -1005,7 +1009,8 @@ function progress(){
 function render(p){
   scenes.forEach((s,i) => {
     const a = +s.dataset.a, b = +s.dataset.b, last = i === scenes.length-1;
-    const inn = i === 0 ? 1 : ss(a-.05, a+.04, p), out = last ? 0 : ss(b-.04, b+.05, p), o = inn*(1-out);
+    // the old scene is fully gone before the next one appears, so the two never overlap
+    const inn = i === 0 ? 1 : ss(a+.004, a+.05, p), out = last ? 0 : ss(b-.05, b-.004, p), o = inn*(1-out);
     s.style.opacity = o.toFixed(3);
     s.style.visibility = o < .01 ? "hidden" : "visible";
     s.style.pointerEvents = o > .6 ? "auto" : "none";
@@ -1027,7 +1032,7 @@ function render(p){
   $("scrollHint").style.opacity = opened ? (1 - ss(.9,.98,p)).toFixed(2) : 0;
 }
 function loop(){
-  cur += (target - cur) * .14;
+  cur += (target - cur) * .2;
   if(Math.abs(target - cur) < .0004) cur = target;
   render(cur);
   raf = cur === target ? 0 : requestAnimationFrame(loop);
