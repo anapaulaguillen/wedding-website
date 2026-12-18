@@ -306,6 +306,8 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
 
 .rsvp-deadline{font:700 15px/1.4 var(--body);letter-spacing:.06em;color:var(--sage-deep);margin:-4px 0 10px}
 
+.gal-hint{display:block;margin:-2px 0 10px;font-style:italic}
+
 /* ---------- Contacts ---------- */
 .contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;text-align:left}
 .contact{background:#fff;box-shadow:var(--shadow);border-radius:2px;padding:28px 24px 24px;display:grid;gap:12px;align-content:start}
@@ -605,6 +607,7 @@ footer .sig i{font-style:italic;text-transform:none;color:var(--sage-deep);lette
       <div id="extraFields" class="extras">
         <div class="field extra">
           <span class="legend" id="lg-galapagos" data-t="qGalapagos"></span>
+          <span class="hint gal-hint" data-t="galHint"></span>
           <div class="yn">
             <div class="choice" role="radiogroup" aria-labelledby="lg-galapagos">
               <label><input type="radio" name="galapagos" value="yes"> <span data-t="ynYes">Yes</span></label>
@@ -754,7 +757,7 @@ const T = {
     giftsIntro:"Celebrating our big day with you means the world to us, and your presence is truly gift enough. For those who have asked about giving a gift, we warmly welcome contributions through any of the following options:",
     giftBankH:"Bank transfer (Ecuador)", giftBank:"Bank", giftAccount:"Savings account", giftHolder:"Account holder", giftSendTo:"Send to",
     giftVenueH:"At the venue", giftVenueT:"There will be a place for envelopes at the venue.", copy:"Copy", copied:"Copied",
-    qGalapagos:"Would you like to be included in the trip to the Galápagos?", qToVenue:"On the wedding day, will you need transportation from Hotel Carvallo (downtown Cuenca) to Hostería Dos Chorreras?", qFromVenue:"After the reception, will you need transportation back from Hostería Dos Chorreras to Hotel Carvallo?",
+    qGalapagos:"Would you like to be included in the trip to the Galápagos?", galHint:"This only helps our travel agent plan; it is not a booking or confirmation of the trip.", qToVenue:"On the wedding day, will you need transportation from Hotel Carvallo (downtown Cuenca) to Hostería Dos Chorreras?", qFromVenue:"After the reception, will you need transportation back from Hostería Dos Chorreras to Hotel Carvallo?",
     qGuysDinner:"On 12 August, should we count you for the guys’ dinner with Duncan at El Guajibamba?", qGirlsDinner:"On 12 August, should we count you for the girls’ dinner with Ana Paula at El Huerto?",
     ynYes:"Yes", ynNo:"No", howMany:"How many people?", needExtras:"Please answer all the Yes / No questions.",
     rsvpKicker:"RSVP", rsvpDeadline:"Please reply by May 14, 2027", formTitle:"Will you be there?", plusOne:"Plus-ones are welcome!",
@@ -810,7 +813,7 @@ const T = {
     giftsIntro:"Celebrar nuestro gran día contigo significa muchísimo para nosotros, y tu presencia es el mejor regalo. Para quienes nos han preguntado por un regalo, recibimos con mucho cariño contribuciones a través de cualquiera de estas opciones:",
     giftBankH:"Transferencia bancaria (Ecuador)", giftBank:"Banco", giftAccount:"Cuenta de ahorros", giftHolder:"Titular", giftSendTo:"Enviar a",
     giftVenueH:"En la recepción", giftVenueT:"Tendremos un espacio para sobres en el lugar del evento.", copy:"Copiar", copied:"Copiado",
-    qGalapagos:"¿Te gustaría unirte al viaje a Galápagos?", qToVenue:"El día de la boda, ¿necesitarás transporte desde el Hotel Carvallo (centro de Cuenca) hacia la Hostería Dos Chorreras?", qFromVenue:"Después de la recepción, ¿necesitarás transporte de regreso desde la Hostería Dos Chorreras hacia el Hotel Carvallo?",
+    qGalapagos:"¿Te gustaría unirte al viaje a Galápagos?", galHint:"Esto es solo para que nuestra agente de viajes lo tenga en cuenta; no es una reserva ni una confirmación del viaje.", qToVenue:"El día de la boda, ¿necesitarás transporte desde el Hotel Carvallo (centro de Cuenca) hacia la Hostería Dos Chorreras?", qFromVenue:"Después de la recepción, ¿necesitarás transporte de regreso desde la Hostería Dos Chorreras hacia el Hotel Carvallo?",
     qGuysDinner:"El 12 de agosto, ¿te contamos para la cena de chicos con Duncan en El Guajibamba?", qGirlsDinner:"El 12 de agosto, ¿te contamos para la cena de chicas con Ana Paula en El Huerto?",
     ynYes:"Sí", ynNo:"No", howMany:"¿Cuántas personas?", needExtras:"Por favor, responde todas las preguntas de Sí / No.",
     rsvpKicker:"Confirmación", rsvpDeadline:"Fecha límite para confirmar: 14 de mayo de 2027", formTitle:"¿Nos acompañas?", plusOne:"¡Tu +1 es bienvenido!",
